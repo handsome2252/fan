@@ -1,0 +1,117 @@
+* {
+    margin: 5px;
+    padding: 5px;
+    box-sizing: border-box;
+}
+header{
+    background-color: #0696cf;
+    padding: 5px;
+    text-align: end;
+    margin: 10px;
+}
+header a{
+    text-decoration: none;
+    color: #ffffff;
+}
+header a:hover{
+    color: #6ac0e2;
+}
+header li{
+    display: inline;
+    margin-right: 5vw;
+}
+header ul{
+    position:absolute;
+    right: 5vw;
+    top: 40px;
+    line-height: 30px;
+}
+h1 {
+    /*background-color: #7bc3e0;*/
+    color: #3e03e2;
+    font-size: 30px;
+    text-align:left;
+}
+section{
+    background-color: #b3cbdb;
+    padding: 20px 30px;
+    text-align: center;
+    border: 2px solid #6ac0e2;
+    margin: 30px;
+}
+h2 {
+    background-color: #b3cbdb;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+    text-align: center;
+}
+h3 {
+    background-color: #7bc3e0;
+    font-family: Arial, sans-serif;
+    margin: 10px;
+    border: 2px solid #042f41;
+    padding: 10px;
+    text-align: center;
+
+}
+p {
+    color: #be222a;
+}
+.show {
+    height: 100vh;
+    background-image: url("./tp/jie.jpg");
+    background-size: cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.show p {
+    color: #1a1a1a;
+    font-size: 30px;
+    margin: 230px 0;
+    text-shadow:
+        -1px -1px 0 #ffffff,
+        1px -1px 0 #ffffff,
+        -1px 1px 0 #ffffff,
+        1px 1px 0 #ffffff,
+        0 0 12px rgba(255, 255, 255, 0.9);
+        }
+.show a {
+    background-color: #d3d17b;
+    color: #566c9c;
+    text-decoration: none;
+    border: 3px solid #cfc356;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 20px;
+}
+.project {
+    display: flex;
+}
+.project img {
+    width: 70%
+}
+.info {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+
+}
+footer {
+    background-color: #53a0b8;
+    color: #B7B7B7;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1.8;
+}
+html {
+    scroll-behavior: smooth;
+}
