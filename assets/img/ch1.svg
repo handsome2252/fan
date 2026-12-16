@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="配图占位：施工图例与测量 平面布置与杆位测量示意">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e3ecfb" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" fill="#f7faff"/>
+  <rect width="800" height="360" fill="url(#grid)"/>
+  <rect x="10" y="10" width="780" height="340" rx="18" fill="none" stroke="#b9c9ea" stroke-dasharray="8 7" stroke-width="2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC',Arial,sans-serif">
+    <rect x="28" y="24" width="108" height="28" rx="14" fill="#2563eb"/>
+    <text x="82" y="43" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">配图占位 01</text>
+    <text x="148" y="44" fill="#0f172a" font-size="16.5" font-weight="700">施工图例与测量 · 平面布置与杆位测量示意</text>
+      <line x1="50" y1="250" x2="750" y2="250" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="50" y1="262" x2="750" y2="262" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="60" y="288" fill="#64748b" font-size="13">线路中心线</text>
+  <g stroke="#1e3a8a" stroke-width="3" fill="#dbeafe">
+    <line x1="130" y1="250" x2="130" y2="140"/><circle cx="130" cy="140" r="7" fill="#2563eb" stroke="none"/>
+    <line x1="340" y1="250" x2="340" y2="150"/><circle cx="340" cy="150" r="7" fill="#2563eb" stroke="none"/>
+    <line x1="560" y1="250" x2="560" y2="150"/><circle cx="560" cy="150" r="7" fill="#2563eb" stroke="none"/>
+    <line x1="700" y1="250" x2="700" y2="140"/><circle cx="700" cy="140" r="7" fill="#2563eb" stroke="none"/>
+  </g>
+  <text x="122" y="128" fill="#2563eb" font-size="14" font-weight="700">1#</text>
+  <text x="332" y="138" fill="#2563eb" font-size="14" font-weight="700">2#</text>
+  <text x="552" y="138" fill="#2563eb" font-size="14" font-weight="700">3#</text>
+  <text x="692" y="128" fill="#2563eb" font-size="14" font-weight="700">4#</text>
+  <g stroke="#f59e0b" stroke-width="2" fill="none" marker-start="url(#arr)" marker-end="url(#arr)">
+    <line x1="136" y1="200" x2="334" y2="200"/>
+    <line x1="346" y1="205" x2="554" y2="205"/>
+    <line x1="566" y1="200" x2="694" y2="200"/>
+  </g>
+  <text x="215" y="192" fill="#b45309" font-size="14" font-weight="700">跨距 L1</text>
+  <text x="425" y="197" fill="#b45309" font-size="14" font-weight="700">跨距 L2</text>
+  <text x="610" y="192" fill="#b45309" font-size="14" font-weight="700">L3</text>
+  <path d="M130 250 C180 235, 250 235, 340 250 S 500 265, 560 250 S 660 240, 700 250" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="380" y="304" fill="#64748b" font-size="13">需要：平面布置图局部 + 现场测量照片（含全站仪/支柱桩位标记）</text>
+  </g>
+</svg>

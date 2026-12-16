@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="配图占位：桥隧打孔灌注 隧道壁打孔锚固示意">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e3ecfb" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" fill="#f7faff"/>
+  <rect width="800" height="360" fill="url(#grid)"/>
+  <rect x="10" y="10" width="780" height="340" rx="18" fill="none" stroke="#b9c9ea" stroke-dasharray="8 7" stroke-width="2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC',Arial,sans-serif">
+    <rect x="28" y="24" width="108" height="28" rx="14" fill="#2563eb"/>
+    <text x="82" y="43" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">配图占位 03</text>
+    <text x="148" y="44" fill="#0f172a" font-size="16.5" font-weight="700">桥隧打孔灌注 · 隧道壁打孔锚固示意</text>
+      <path d="M110 290 L110 180 Q110 95 230 95 Q350 95 350 180 L350 290" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>
+  <rect x="380" y="90" width="44" height="200" fill="#e2e8f0" stroke="#1e3a8a" stroke-width="2.5"/>
+  <line x1="380" y1="130" x2="424" y2="130" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="380" y1="170" x2="424" y2="170" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="380" y1="210" x2="424" y2="210" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="402" cy="170" r="9" fill="#f59e0b"/>
+  <line x1="402" y1="170" x2="520" y2="170" stroke="#1e3a8a" stroke-width="5"/>
+  <line x1="520" y1="152" x2="520" y2="188" stroke="#1e3a8a" stroke-width="5"/>
+  <rect x="536" y="142" width="54" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <g stroke="#2563eb" stroke-width="3" fill="none">
+    <line x1="590" y1="170" x2="660" y2="170"/><path d="M640 152 L662 170 L640 188" />
+  </g>
+  <text x="536" y="130" fill="#2563eb" font-size="14" font-weight="700">钻孔 → 清孔 → 注胶</text>
+  <text x="548" y="222" fill="#64748b" font-size="13">植入锚栓 / 悬挂装置</text>
+  <text x="454" y="300" fill="#b45309" font-size="14" font-weight="700">避让主筋 · 控制孔深 · 拉拔试验</text>
+  <text x="28" y="330" fill="#64748b" font-size="12.5">需要：隧道壁锚栓打孔灌注剖面图 + 桥上预留孔/锚固实拍（标注孔位、孔深、锚固深度）</text>
+  </g>
+</svg>

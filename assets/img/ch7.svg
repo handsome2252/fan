@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="配图占位：线索架设 锚段与补偿装置示意">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e3ecfb" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" fill="#f7faff"/>
+  <rect width="800" height="360" fill="url(#grid)"/>
+  <rect x="10" y="10" width="780" height="340" rx="18" fill="none" stroke="#b9c9ea" stroke-dasharray="8 7" stroke-width="2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC',Arial,sans-serif">
+    <rect x="28" y="24" width="108" height="28" rx="14" fill="#2563eb"/>
+    <text x="82" y="43" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">配图占位 07</text>
+    <text x="148" y="44" fill="#0f172a" font-size="16.5" font-weight="700">线索架设 · 锚段与补偿装置示意</text>
+      <line x1="60" y1="296" x2="740" y2="296" stroke="#94a3b8" stroke-width="3"/>
+  <g stroke="#1e3a8a" stroke-width="2.5" fill="#dbeafe">
+    <rect x="118" y="96" width="20" height="200"/><rect x="612" y="96" width="20" height="200"/>
+  </g>
+  <path d="M128 130 Q370 188 622 130" fill="none" stroke="#1e3a8a" stroke-width="3.5"/>
+  <path d="M128 224 Q370 250 622 224" fill="none" stroke="#2563eb" stroke-width="4"/>
+  <g stroke="#94a3b8" stroke-width="2">
+    <line x1="210" y1="158" x2="210" y2="235"/><line x1="290" y1="171" x2="290" y2="241"/>
+    <line x1="370" y1="175" x2="370" y2="245"/><line x1="450" y1="171" x2="450" y2="241"/>
+    <line x1="530" y1="158" x2="530" y2="235"/>
+  </g>
+  <circle cx="370" cy="175" r="7" fill="#f59e0b"/>
+  <text x="330" y="120" fill="#b45309" font-size="13" font-weight="700">中心锚结</text>
+  <text x="380" y="165" fill="#1e3a8a" font-size="13" font-weight="700">承力索</text>
+  <text x="380" y="270" fill="#2563eb" font-size="13" font-weight="700">接触线</text>
+  <path d="M622 130 L680 130" stroke="#1e3a8a" stroke-width="3"/>
+  <path d="M622 224 L680 224" stroke="#2563eb" stroke-width="3"/>
+  <g fill="#fff" stroke="#1e3a8a" stroke-width="2"><circle cx="690" cy="150" r="9"/><circle cx="690" cy="186" r="9"/></g>
+  <g fill="#94a3b8"><rect x="680" y="206" width="20" height="9"/><rect x="680" y="219" width="20" height="9"/><rect x="680" y="232" width="20" height="9"/></g>
+  <text x="652" y="274" fill="#b45309" font-size="13" font-weight="700">补偿装置 / 坠砣</text>
+  <text x="130" y="160" fill="#64748b" font-size="13">起锚</text><text x="592" y="160" fill="#64748b" font-size="13" text-anchor="end">落锚</text>
+  <text x="28" y="334" fill="#64748b" font-size="12.5">需要：锚段布置图 + 放线车/紧线/落锚/补偿装置实拍（标注起锚、中心锚结、落锚、坠砣）</text>
+  </g>
+</svg>

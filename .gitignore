@@ -1,2 +1,8 @@
 .vscode/
 试验/
+
+# 课程站发布排除（不随 GitHub Pages 发布）
+index.backup-*.html
+sim-platform/
+.workbuddy/
+.wbapp_*.genie

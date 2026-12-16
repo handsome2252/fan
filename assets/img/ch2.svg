@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="配图占位：基坑开挖 基坑剖面与支护示意">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e3ecfb" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" fill="#f7faff"/>
+  <rect width="800" height="360" fill="url(#grid)"/>
+  <rect x="10" y="10" width="780" height="340" rx="18" fill="none" stroke="#b9c9ea" stroke-dasharray="8 7" stroke-width="2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC',Arial,sans-serif">
+    <rect x="28" y="24" width="108" height="28" rx="14" fill="#2563eb"/>
+    <text x="82" y="43" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">配图占位 02</text>
+    <text x="148" y="44" fill="#0f172a" font-size="16.5" font-weight="700">基坑开挖 · 基坑剖面与支护示意</text>
+      <line x1="60" y1="150" x2="740" y2="150" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="60" y="150" width="680" height="130" fill="#fef9ee" opacity=".7"/>
+  <path d="M285 150 L250 280 L550 280 L515 150 Z" fill="#e0ecff" stroke="#1e3a8a" stroke-width="2.5"/>
+  <path d="M277 178 L260 280 M523 178 L540 280" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="250" y="280" width="300" height="14" fill="#cbd5e1"/>
+  <g stroke="#f59e0b" stroke-width="2" fill="none" marker-start="url(#arr)" marker-end="url(#arr)">
+    <line x1="210" y1="152" x2="210" y2="278"/>
+  </g>
+  <text x="120" y="220" fill="#b45309" font-size="14" font-weight="700">坑深 H</text>
+  <text x="360" y="228" fill="#1e3a8a" font-size="16" font-weight="700">基坑</text>
+  <text x="320" y="130" fill="#b45309" font-size="14" font-weight="700">坑口尺寸（按设计）</text>
+  <text x="560" y="230" fill="#b45309" font-size="13">支护 / 边坡</text>
+  <path d="M560 224 L540 224" stroke="#b45309" stroke-width="1.5"/>
+  <g stroke="#64748b" stroke-width="2">
+    <rect x="90" y="170" width="60" height="20" rx="4" fill="#fff"/><rect x="90" y="194" width="48" height="16" rx="4" fill="#fff"/>
+  </g>
+  <text x="88" y="235" fill="#64748b" font-size="13">地下管线先探后挖</text>
+  <text x="28" y="330" fill="#64748b" font-size="12.5">需要：基坑开挖剖面示意图 + 现场支护/弃土堆放实拍（标注坑口、坑深、边坡、管线位置）</text>
+  </g>
+</svg>

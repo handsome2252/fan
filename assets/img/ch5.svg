@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="配图占位：支柱整正与装配 腕臂柱装配示意">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e3ecfb" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" fill="#f7faff"/>
+  <rect width="800" height="360" fill="url(#grid)"/>
+  <rect x="10" y="10" width="780" height="340" rx="18" fill="none" stroke="#b9c9ea" stroke-dasharray="8 7" stroke-width="2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC',Arial,sans-serif">
+    <rect x="28" y="24" width="108" height="28" rx="14" fill="#2563eb"/>
+    <text x="82" y="43" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">配图占位 05</text>
+    <text x="148" y="44" fill="#0f172a" font-size="16.5" font-weight="700">支柱整正与装配 · 腕臂柱装配示意</text>
+      <line x1="80" y1="292" x2="720" y2="292" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="196" y="92" width="22" height="200" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/>
+  <rect x="184" y="258" width="46" height="34" rx="4" fill="#e2e8f0" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="218" y="120" width="26" height="16" fill="#94a3b8"/>
+  <line x1="244" y1="128" x2="430" y2="112" stroke="#1e3a8a" stroke-width="5"/>
+  <line x1="244" y1="150" x2="392" y2="220" stroke="#1e3a8a" stroke-width="5"/>
+  <circle cx="272" cy="125" r="8" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="392" cy="165" r="8" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+  <line x1="430" y1="112" x2="520" y2="112" stroke="#1e3a8a" stroke-width="4"/>
+  <line x1="392" y1="220" x2="470" y2="220" stroke="#1e3a8a" stroke-width="4"/>
+  <line x1="520" y1="112" x2="520" y2="128" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <path d="M520 180 L560 208 L600 208" fill="none" stroke="#f59e0b" stroke-width="4"/>
+  <circle cx="520" cy="160" r="6" fill="#f59e0b"/>
+  <line x1="600" y1="208" x2="690" y2="208" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="444" y="100" fill="#1e3a8a" font-size="13" font-weight="700">平腕臂</text>
+  <text x="330" y="240" fill="#1e3a8a" font-size="13" font-weight="700">斜腕臂</text>
+  <text x="472" y="246" fill="#1e3a8a" font-size="13" font-weight="700">定位管</text>
+  <text x="568" y="190" fill="#b45309" font-size="13" font-weight="700">定位器</text>
+  <text x="112" y="150" fill="#1e3a8a" font-size="14" font-weight="700">支柱</text>
+  <text x="100" y="230" fill="#64748b" font-size="13">整正 → 回填 → 预配 → 上杆装配</text>
+  <text x="28" y="334" fill="#64748b" font-size="12.5">需要：腕臂柱装配图 + 预配/上杆实拍（标注底座、绝缘子、平斜腕臂、定位管、定位器、拉线）</text>
+  </g>
+</svg>

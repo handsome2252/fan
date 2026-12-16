@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识图谱 · 接触网施工安装课程学习站</title>
+<meta name="description" content="接触网施工安装知识图谱：中心节点辐射九章，每章挂载核心小节与知识点，点击查看关系。">
+<meta name="author" content="南京铁道职业技术学院">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%232563eb'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="graph">
+
+<!-- TODO 待定：知识图谱节点与教材章节编号的对应关系；确认后可在节点或详情中补充教材章号 -->
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ============ 顶部导航（全站统一 5 项） ============ -->
+<nav class="navbar" id="siteNav" aria-label="主导航">
+  <a class="nav-brand" href="index.html" aria-label="接触网施工安装课程学习站 首页">
+    <span class="logo-dot" aria-hidden="true"></span>
+    <span class="brand-name">接触网施工安装 <span class="brand-sub">· 课程学习站</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="nav-link">首页</a>
+    <a href="learn.html" class="nav-link">学习</a>
+    <a href="graph.html" class="nav-link active" aria-current="page">知识图谱</a>
+    <a href="cases.html" class="nav-link">实验案例</a>
+    <a href="sim.html" class="nav-link">虚拟仿真</a>
+  </div>
+  <button class="nav-mobile-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+</nav>
+
+<main id="main" class="page-main page-fade">
+
+  <section class="page-hero compact-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span aria-hidden="true">/</span><span>知识图谱</span>
+      </nav>
+      <div class="label">KNOWLEDGE GRAPH</div>
+      <h1>知识图谱</h1>
+      <p>中心节点向外辐射九章，每章挂载核心小节。点击章节节点查看小节，再点小节展开知识点；也可以直接进入学习页细学该章。</p>
+    </div>
+  </section>
+
+  <!-- ============ 知识图谱（静态 SVG + 点击交互） ============ -->
+  <section id="graph" class="graph-page-section">
+    <div class="container">
+      <div class="graph-wrap">
+
+        <div class="graph-scroll" tabindex="0" role="region" aria-label="知识图谱画布，可左右滑动">
+          <svg class="graph-svg" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" aria-label="接触网施工安装知识图谱：中心节点连接九个章节">
+            <!-- 连线 -->
+            <g stroke="#cbd5e1" stroke-width="1.5" fill="none">
+              <line x1="450" y1="260" x2="450" y2="80"/>
+              <line x1="450" y1="260" x2="690" y2="140"/>
+              <line x1="450" y1="260" x2="780" y2="260"/>
+              <line x1="450" y1="260" x2="690" y2="380"/>
+              <line x1="450" y1="260" x2="450" y2="440"/>
+              <line x1="450" y1="260" x2="210" y2="380"/>
+              <line x1="450" y1="260" x2="120" y2="260"/>
+              <line x1="450" y1="260" x2="210" y2="140"/>
+              <line x1="450" y1="260" x2="300" y2="80"/>
+            </g>
+
+            <!-- 中心节点 -->
+            <g>
+              <circle cx="450" cy="260" r="44" fill="#2563eb"/>
+              <text x="450" y="256" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">接触网</text>
+              <text x="450" y="274" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">施工安装</text>
+            </g>
+
+            <!-- 9 个章节点 -->
+            <g class="node" data-id="1" role="button" tabindex="0" aria-pressed="false" aria-label="第1章 施工图例与测量">
+              <circle cx="450" cy="80" r="26" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="450" y="78" text-anchor="middle" fill="#333" font-size="11">01</text>
+              <text x="450" y="91" text-anchor="middle" fill="#999" font-size="9">图例</text>
+            </g>
+            <g class="node" data-id="2" role="button" tabindex="0" aria-pressed="false" aria-label="第2章 基坑开挖">
+              <circle cx="690" cy="140" r="26" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="690" y="138" text-anchor="middle" fill="#333" font-size="11">02</text>
+              <text x="690" y="151" text-anchor="middle" fill="#999" font-size="9">基坑</text>
+            </g>
+            <g class="node" data-id="3" role="button" tabindex="0" aria-pressed="false" aria-label="第3章 桥隧打孔灌注">
+              <circle cx="780" cy="260" r="26" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="780" y="258" text-anchor="middle" fill="#333" font-size="11">03</text>
+              <text x="780" y="271" text-anchor="middle" fill="#999" font-size="9">打孔</text>
+            </g>
+            <g class="node" data-id="4" role="button" tabindex="0" aria-pressed="false" aria-label="第4章 基础浇制与立杆">
+              <circle cx="690" cy="380" r="26" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="690" y="378" text-anchor="middle" fill="#333" font-size="11">04</text>
+              <text x="690" y="391" text-anchor="middle" fill="#999" font-size="9">基础</text>
+            </g>
+            <g class="node" data-id="5" role="button" tabindex="0" aria-pressed="false" aria-label="第5章 支柱整正与装配">
+              <circle cx="450" cy="440" r="26" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="450" y="438" text-anchor="middle" fill="#333" font-size="11">05</text>
+              <text x="450" y="451" text-anchor="middle" fill="#999" font-size="9">装配</text>
+            </g>
+            <g class="node" data-id="6" role="button" tabindex="0" aria-pressed="false" aria-label="第6章 软横跨装配">
+              <circle cx="210" cy="380" r="26" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="210" y="378" text-anchor="middle" fill="#333" font-size="11">06</text>
+              <text x="210" y="391" text-anchor="middle" fill="#999" font-size="9">软横</text>
+            </g>
+            <g class="node" data-id="7" role="button" tabindex="0" aria-pressed="false" aria-label="第7章 线索架设">
+              <circle cx="120" cy="260" r="26" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="120" y="258" text-anchor="middle" fill="#333" font-size="11">07</text>
+              <text x="120" y="271" text-anchor="middle" fill="#999" font-size="9">架线</text>
+            </g>
+            <g class="node" data-id="8" role="button" tabindex="0" aria-pressed="false" aria-label="第8章 接触悬挂调整">
+              <circle cx="210" cy="140" r="26" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="210" y="138" text-anchor="middle" fill="#333" font-size="11">08</text>
+              <text x="210" y="151" text-anchor="middle" fill="#999" font-size="9">调整</text>
+            </g>
+            <g class="node" data-id="9" role="button" tabindex="0" aria-pressed="false" aria-label="第9章 设备安装与送电试验">
+              <circle cx="300" cy="80" r="26" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="300" y="78" text-anchor="middle" fill="#333" font-size="11">09</text>
+              <text x="300" y="91" text-anchor="middle" fill="#999" font-size="9">送电</text>
+            </g>
+          </svg>
+        </div>
+        <div class="graph-scroll-hint">← 左右滑动查看完整图谱 →</div>
+
+        <div class="graph-tip">
+          点击章节节点查看小节，再点小节展开知识点
+        </div>
+
+        <!-- 图谱详情面板：点击节点后展开该章小节与知识点 -->
+        <div id="graphDetail" class="graph-detail" aria-live="polite">
+          <div class="gd-empty">点击上方任一章节节点，查看该章小节与知识点详情</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand footer-col">
+        <h4><span class="logo-dot"></span>接触网施工安装 · 课程学习站</h4>
+        <p>南京铁道职业技术学院 · 接触网施工安装课程组，面向电气化铁路接触网施工岗位的系统化学习站点：小白看得懂，技术人员有得挖，全站离线可用。</p>
+      </div>
+      <div class="footer-col">
+        <h5>课程导航</h5>
+        <a href="index.html">首页</a>
+        <a href="learn.html">九章学习</a>
+        <a href="graph.html">知识图谱</a>
+        <a href="cases.html">实验 / 案例</a>
+        <a href="sim.html">虚拟仿真（规划中）</a>
+      </div>
+      <div class="footer-col">
+        <h5>快速入口</h5>
+        <a href="learn.html#ch1">第1章 施工图例与测量</a>
+        <a href="learn.html#ch8">第8章 接触悬挂调整</a>
+        <a href="learn.html#ch9">第9章 设备安装与送电试验</a>
+      </div>
+    </div>
+    <div class="footer-ai-note">AI 助手基于《铁路电力牵引供电设计规范》知识库，可查询技术标准、施工工艺、设备参数</div>
+    <div class="footer-bottom">
+      © 2026 南京铁道职业技术学院 · 接触网施工安装课程组 · 本站为教学与比赛用途 · 内容持续更新中
+    </div>
+  </div>
+</footer>
+
+<!-- ============ AI 课程助手（沿用原站入口，新标签页打开） ============ -->
+<a class="ai-fab" href="https://www.coze.cn/store/agent/7716910841064833074?bot_id=true" target="_blank" rel="noopener" aria-label="AI 课程助手（点击提问）">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l4.93-1.38A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.66 0-3.22-.45-4.55-1.24l-.33-.2-2.94.82.82-2.94-.2-.33A7.93 7.93 0 014 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8zm1-12h-2v6h2V8zm0 8h-2v2h2v-2z"/></svg>
+  <span class="fab-text">AI 课程助手（点击提问）</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7H5V7h7V5H5z"/></svg>
+</a>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

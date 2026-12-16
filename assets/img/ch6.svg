@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="配图占位：软横跨装配 软横跨结构示意">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e3ecfb" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" fill="#f7faff"/>
+  <rect width="800" height="360" fill="url(#grid)"/>
+  <rect x="10" y="10" width="780" height="340" rx="18" fill="none" stroke="#b9c9ea" stroke-dasharray="8 7" stroke-width="2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC',Arial,sans-serif">
+    <rect x="28" y="24" width="108" height="28" rx="14" fill="#2563eb"/>
+    <text x="82" y="43" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">配图占位 06</text>
+    <text x="148" y="44" fill="#0f172a" font-size="16.5" font-weight="700">软横跨装配 · 软横跨结构示意</text>
+      <g stroke="#1e3a8a" stroke-width="2.5" fill="#dbeafe">
+    <rect x="118" y="86" width="22" height="206"/><rect x="660" y="86" width="22" height="206"/>
+  </g>
+  <line x1="60" y1="296" x2="740" y2="296" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M140 112 Q410 168 660 112" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+  <line x1="140" y1="168" x2="660" y2="168" stroke="#2563eb" stroke-width="3"/>
+  <line x1="156" y1="218" x2="644" y2="218" stroke="#2563eb" stroke-width="3"/>
+  <g stroke="#1e3a8a" stroke-width="4">
+    <line x1="140" y1="112" x2="140" y2="168"/><line x1="660" y1="112" x2="660" y2="168"/>
+  </g>
+  <g fill="#fff" stroke="#2563eb" stroke-width="2.5">
+    <circle cx="168" cy="140" r="7"/><circle cx="632" cy="140" r="7"/>
+  </g>
+  <g stroke="#64748b" stroke-width="2">
+    <line x1="260" y1="168" x2="260" y2="250"/><line x1="410" y1="174" x2="410" y2="250"/><line x1="560" y1="168" x2="560" y2="250"/>
+  </g>
+  <g fill="#f59e0b">
+    <circle cx="260" cy="226" r="5"/><circle cx="410" cy="226" r="5"/><circle cx="560" cy="226" r="5"/>
+  </g>
+  <g stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6">
+    <line x1="200" y1="296" x2="200" y2="250"/><line x1="330" y1="296" x2="330" y2="250"/>
+    <line x1="490" y1="296" x2="490" y2="250"/><line x1="620" y1="296" x2="620" y2="250"/>
+  </g>
+  <text x="350" y="132" fill="#1e3a8a" font-size="13" font-weight="700">横向承力索</text>
+  <text x="350" y="190" fill="#2563eb" font-size="13" font-weight="700">上部固定绳</text>
+  <text x="350" y="238" fill="#2563eb" font-size="13" font-weight="700">下部固定绳</text>
+  <text x="436" y="280" fill="#64748b" font-size="13">站场股道</text>
+  <text x="84" y="110" fill="#64748b" font-size="13">悬式绝缘子</text>
+  <text x="28" y="334" fill="#64748b" font-size="12.5">需要：软横跨结构图 + 站场软横跨实拍（标注横向承力索、上下部固定绳、节点、股道间距）</text>
+  </g>
+</svg>

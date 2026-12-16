@@ -1,60 +1,272 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>接触网学习网站</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>接触网施工安装 · 课程学习站</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<meta name="description" content="南京铁道职业技术学院教学与比赛项目：接触网施工安装课程学习站，九大施工工序逐章讲透，小白看得懂，技术人员有得看。">
+<meta name="author" content="南京铁道职业技术学院">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%232563eb'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+<!-- ============================================================
+     站点信息维护（已确认 / 待定）
+     已确认：
+       - 学校：南京铁道职业技术学院
+       - 用途：教学与比赛（具体赛事名称待定）
+       - 部署：GitHub Pages（全站相对路径；根目录已放置 .nojekyll / .gitignore）
+     待定（确认后取消注释或直接填入，不要猜测；正文数值仍保留「数值待核」标记）：
+       - 比赛全称 / 届次 / 赛项 / 主办单位：
+       - 指导教师、课程团队署名、学生团队署名：
+       - 校徽图片、校色（目前沿用原站主蓝 #2563eb）：
+       - 课程全称、专业名称、开课院系：
+       - 教材名称、对应章节、学时分配：
+       - 标准依据版本（TB 10009 / TB 10421 等）及条款号：
+       - 实拍照片 / 视频（每工序 1–2 张）替换 assets/img/chN.svg：
+       - 实训基地设备清单（用于补充各章「现场对应」）：
+       - 自测题是否对应期末 / 技能鉴定、题型偏好：
+       - 校内必须出现内容（实训项目名、课程思政点、比赛 / 证书）：
+       - 旧版进度 localStorage key / 数据结构（如有）：
+       - GitHub 仓库地址、自定义域名（如需 canonical / og:url）：
+     ============================================================ -->
 </head>
-<body>
-    <header>
-    <h1>欢迎学习接触网</h1>
-        <ul>
-            <li><a href="#">首页</a></li>
-            <li><a href="#">学习</a></li>
-            <li><a href="#">虚拟仿真</a></li>
-        </ul>
-    </header>
-    <main>
-        <section class="show">
-        <p>在这里，您可以找到各种有趣的内容和资源。</p>
-        <p><a href="#about">探索更多内容</a></p>
-        </section>
-    <section class="about" id="about">
-    <h2>关于接触网</h2>
-    <p>这是一个用于学习接触网知识的网站。</p>
-    <p><strong>接触网是铁路电气化的重要组成部分，为列车提供电力。</strong></p>
-    <p><em>接触网的结构和工作原理是学习的重点。</em></p>
-    <p><a href="https://www.chuangwit.com/solution/contact-line-basics-guide.html" target="_blank">访问接触网基础知识指南</a></p>
-    <p><a href="https://coursehome.zhihuishu.com/courseHome/1000079379#teachTeam" target="_blank">学习接触网设备运行与检修</a></p>
-    </section>
-    <h3>接触网的组成部分</h3>
-    <section>
-        <ul>
-            <li>接触线</li>
-            <li>悬挂装置</li>
-            <li>支柱和支撑结构</li>
-            <li>绝缘子和导线</li>
-        </ul>
-    </section >
-    <h3>学习接触网的步骤</h3>
-    <section class="project">
-        <div class="image-container">
-            <img src="tp/jcw.jpg" alt="接触网示意图" width="600">
+<body data-page="home">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ============ 顶部导航（全站统一 5 项） ============ -->
+<nav class="navbar" id="siteNav" aria-label="主导航">
+  <a class="nav-brand" href="index.html" aria-label="接触网施工安装课程学习站 首页">
+    <span class="logo-dot" aria-hidden="true"></span>
+    <span class="brand-name">接触网施工安装 <span class="brand-sub">· 课程学习站</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="nav-link active" aria-current="page">首页</a>
+    <a href="learn.html" class="nav-link">学习</a>
+    <a href="graph.html" class="nav-link">知识图谱</a>
+    <a href="cases.html" class="nav-link">实验案例</a>
+    <a href="sim.html" class="nav-link">虚拟仿真</a>
+  </div>
+  <button class="nav-mobile-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+</nav>
+
+<main id="main" class="page-main page-fade">
+
+  <!-- ============ 首屏 Hero ============ -->
+  <section class="hero" aria-label="课程首屏">
+    <div class="hero-inner">
+      <!-- 待定：比赛全称 / 届次 / 赛项确认后，可将下方「教学与比赛项目」替换为具体赛事名称；不要提前编造 -->
+      <p class="hero-school">南京铁道职业技术学院 <span class="sep" aria-hidden="true">·</span> 教学与比赛项目</p>
+      <span class="hero-tag">RAILWAY · OCS · CONSTRUCTION</span>
+      <h1>接触网</h1>
+      <p class="hero-desc">
+        面向电气化铁路接触网施工岗位的一站式课程学习站 ——
+        从施工图例与测量，到设备安装与送电试验，九大工序逐章讲透：
+        小白看得懂，专业有得挖。
+      </p>
+
+      <div class="hero-stats" aria-label="课程数据概览">
+        <div class="stat">
+          <div class="stat-num" data-count="9">9</div>
+          <div class="stat-label">章 CHAPTER</div>
         </div>
-        <div class="info">
-            <p>了解接触网的基本概念和工作原理</p>
-            <p>学习接触网的组成部分和结构</p>
-            <p>掌握接触网的维护和检修方法</p>
+        <div class="stat">
+          <div class="stat-num" data-count="70">70</div>
+          <div class="stat-label">节 SECTION</div>
         </div>
-    </section>
-    <blockquote>
-        <p>希望同学们能够认真学习<br>掌握接触网的知识和技能</p>
-        <img src="tp/dog.jpg" alt="祝你好运" width="200">
-    </blockquote>
-    </main>
-    <footer>
-        <p>© 2026 城轨供配电2601班. 版权所有.</p>
-    </footer>
+        <div class="stat">
+          <div class="stat-num" data-count="210">210</div>
+          <div class="stat-label">知识点 POINT</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="learn.html" class="hero-cta">开始学习 <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="#intro" class="hero-cta secondary">了解课程 <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 课程概览 ============ -->
+  <section id="intro" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="label">COURSE OVERVIEW</div>
+        <h2>课程概览</h2>
+        <p>从一张平面布置图到一次送电试运行，九章对应接触网施工的九道关键工序。</p>
+      </div>
+
+      <div class="intro-text">
+        <p>
+          <strong>接触网</strong>是电气化铁路牵引供电系统的关键部分，沿铁路线上空架设，直接向电力机车输送电能。
+          它长期暴露在露天，承受风、雨、冰、雷以及受电弓动态抬升的复杂作用，施工质量直接关系行车安全。
+        </p>
+        <p>
+          本站按接触网施工工序组织为九章：<strong>施工图例与测量</strong>、<strong>基坑开挖</strong>、
+          <strong>桥隧打孔灌注</strong>、<strong>基础浇制与立杆</strong>、<strong>支柱整正与装配</strong>、
+          <strong>软横跨装配</strong>、<strong>线索架设</strong>、<strong>接触悬挂调整</strong>、<strong>设备安装与送电试验</strong>，
+          覆盖从图纸到送电的完整链条。
+        </p>
+        <p>
+          每章都分成“小白能看懂”和“专业有得看”两层：先用一句话、现场情景和生活化比喻讲清楚“先干嘛、再干嘛、为什么”，
+          再把术语定义、关键参数表、工艺流程、验收指标、质量通病和安全红线收进可展开的专业版；
+          配合术语卡、常见误区和 3 题自测，学完就能自查掌握程度。
+        </p>
+        <p>
+          学习路径建议：先在首页建立全局印象，再进入学习页逐章打底，用知识图谱串联章节关系，
+          最后到实验案例里练现场判断。涉及具体数值与标准条文的地方，均以设计文件和现行标准为准；
+          尚未核实的参数已在正文标注「数值待核」。
+        </p>
+      </div>
+
+      <div class="objectives">
+        <h3>学习目标</h3>
+        <ul class="obj-list">
+          <li><span class="idx">1</span>掌握接触网施工图例识读与杆位测量方法</li>
+          <li><span class="idx">2</span>熟悉基坑开挖、打孔灌注与基础浇制工艺</li>
+          <li><span class="idx">3</span>掌握立杆、支柱整正与装配作业要点</li>
+          <li><span class="idx">4</span>理解软横跨计算、预制、安装与线索架设流程</li>
+          <li><span class="idx">5</span>掌握接触悬挂调整的各项技术标准与检查方法</li>
+          <li><span class="idx">6</span>了解设备安装、冷滑试验与送电试运行程序</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 模块入口卡片 ============ -->
+  <section id="modules" class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div class="label">CHAPTERS</div>
+        <h2>九大模块</h2>
+        <p>九个学习模块，由测量到送电、覆盖施工全工序。点击任意卡片，直接进入学习页对应章节。</p>
+      </div>
+
+      <div class="cards-grid" id="moduleGrid">
+        <noscript>
+          <p>需要启用 JavaScript 才能查看模块卡片，请直接进入 <a href="learn.html">学习页</a>。</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 学习路径 ============ -->
+  <section id="path" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="label">LEARNING PATH</div>
+        <h2>学习路径</h2>
+        <p>五步走：先建立全景，再逐章打底、专业进阶，最后用图谱和案例串联校验。</p>
+      </div>
+
+      <div class="path-grid">
+        <div class="reveal" style="--reveal-delay:0ms">
+          <a class="path-step" href="#intro">
+            <span class="path-num">01</span>
+            <h3>建立全景</h3>
+            <p>先看课程概览和九大模块，知道“测量 → 开挖 → 打孔 → 基础 → 装配 → 架线 → 调整 → 送电”的完整链条。</p>
+            <span class="path-tag">约 5 分钟</span>
+          </a>
+        </div>
+        <div class="reveal" style="--reveal-delay:60ms">
+          <a class="path-step" href="learn.html#ch1">
+            <span class="path-num">02</span>
+            <h3>小白打底</h3>
+            <p>进入学习页，每章先读一句话白话、现场用处和小白版讲解，借配图占位建立现场画面。</p>
+            <span class="path-tag">每章 10 分钟</span>
+          </a>
+        </div>
+        <div class="reveal" style="--reveal-delay:120ms">
+          <a class="path-step" href="learn.html#ch1">
+            <span class="path-num">03</span>
+            <h3>专业进阶</h3>
+            <p>展开折叠的专业版：术语定义、关键参数表、工艺流程、验收指标、质量通病与安全红线逐项过。</p>
+            <span class="path-tag">每章 20 分钟</span>
+          </a>
+        </div>
+        <div class="reveal" style="--reveal-delay:180ms">
+          <a class="path-step" href="graph.html">
+            <span class="path-num">04</span>
+            <h3>串联校验</h3>
+            <p>用知识图谱把 9 章 70 节连成网络查漏补缺，再到实验案例里练现场判断与处置。</p>
+            <span class="path-tag">图谱 + 案例</span>
+          </a>
+        </div>
+        <div class="reveal" style="--reveal-delay:240ms">
+          <div class="path-step">
+            <span class="path-num">05</span>
+            <h3>仿真拓展</h3>
+            <p>虚拟仿真正在规划中，后续将围绕关键工序演示与参数调整方向建设，当前仅提供方向说明。</p>
+            <span class="path-tag planned">规划中</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 数据指标 ============ -->
+  <section id="metrics" class="section metrics-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="label">BY THE NUMBERS</div>
+        <h2>数据指标</h2>
+        <p>全站内容规模与覆盖范围，随数据文件自动统计。</p>
+      </div>
+
+      <div class="metrics-grid" id="metricsGrid">
+        <div class="metric"><div class="metric-num" data-metric="chapters">9</div><div class="metric-label">章 · 施工模块</div></div>
+        <div class="metric"><div class="metric-num" data-metric="sections">70</div><div class="metric-label">节 · 工序小节</div></div>
+        <div class="metric"><div class="metric-num" data-metric="points">210</div><div class="metric-label">个 · 知识点</div></div>
+        <div class="metric"><div class="metric-num" data-metric="terms">—</div><div class="metric-label">张 · 术语卡</div></div>
+        <div class="metric"><div class="metric-num" data-metric="quiz">—</div><div class="metric-label">道 · 自测题</div></div>
+        <div class="metric"><div class="metric-num" data-metric="cases">4</div><div class="metric-label">个 · 典型现场案例</div></div>
+      </div>
+      <p class="metrics-note">每章固定 7 段：一句话白话 · 现场用处 · 小白版讲解 · 专业版（折叠）· 术语卡 · 常见误区 · 自测 3 题</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- TODO 待定：页脚中的指导教师署名、比赛全称 / 届次、校徽与校色、GitHub 仓库链接；当前仅写已确认的学校名与「教学与比赛用途」 -->
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand footer-col">
+        <h4><span class="logo-dot"></span>接触网施工安装 · 课程学习站</h4>
+        <p>南京铁道职业技术学院 · 接触网施工安装课程组，面向电气化铁路接触网施工岗位的系统化学习站点：小白看得懂，技术人员有得挖，全站离线可用。</p>
+      </div>
+      <div class="footer-col">
+        <h5>课程导航</h5>
+        <a href="index.html">首页</a>
+        <a href="learn.html">九章学习</a>
+        <a href="graph.html">知识图谱</a>
+        <a href="cases.html">实验 / 案例</a>
+        <a href="sim.html">虚拟仿真（规划中）</a>
+      </div>
+      <div class="footer-col">
+        <h5>快速入口</h5>
+        <a href="learn.html#ch1">第1章 施工图例与测量</a>
+        <a href="learn.html#ch8">第8章 接触悬挂调整</a>
+        <a href="learn.html#ch9">第9章 设备安装与送电试验</a>
+      </div>
+    </div>
+    <div class="footer-ai-note">AI 助手基于《铁路电力牵引供电设计规范》知识库，可查询技术标准、施工工艺、设备参数</div>
+    <div class="footer-bottom">
+      © 2026 南京铁道职业技术学院 · 接触网施工安装课程组 · 本站为教学与比赛用途 · 内容持续更新中
+    </div>
+  </div>
+</footer>
+
+<!-- ============ AI 课程助手（沿用原站入口，新标签页打开） ============ -->
+<a class="ai-fab" href="https://www.coze.cn/store/agent/7716910841064833074?bot_id=true" target="_blank" rel="noopener" aria-label="AI 课程助手（点击提问）">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l4.93-1.38A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.66 0-3.22-.45-4.55-1.24l-.33-.2-2.94.82.82-2.94-.2-.33A7.93 7.93 0 014 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8zm1-12h-2v6h2V8zm0 8h-2v2h2v-2z"/></svg>
+  <span class="fab-text">AI 课程助手（点击提问）</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7H5V7h7V5H5z"/></svg>
+</a>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
