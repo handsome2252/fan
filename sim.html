@@ -3,20 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>虚拟仿真（规划中） · 接触网施工安装课程学习站</title>
-<meta name="description" content="接触网施工虚拟仿真建设方向说明：规划中，当前仅提供方向介绍，不提供入口或跳转链接。">
-<meta name="author" content="南京铁道职业技术学院">
+<title>虚拟仿真 · 接触网施工安装课程学习站</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%232563eb'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* ========== 仿真专用样式 ========== */
+.sim-hero{padding:24px 0 16px}
+.sim-hero .label{color:var(--blue)}
+.sim-hero h1{font-size:26px;margin:6px 0}
+.sim-hero p{font-size:13px;color:var(--text-dim);max-width:640px}
+
+/* 状态栏 */
+.sim-status-bar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.sim-status-bar .ss-chip{font-size:11px;padding:4px 12px;border-radius:999px;
+  background:var(--bg-soft);border:1px solid var(--line);color:var(--text-dim)}
+.sim-status-bar .ss-chip b{color:var(--text)}
+.sim-status-bar .ss-chip.active{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue)}
+
+/* 进度条 */
+.sim-progress{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 18px;margin:10px 0;display:flex;align-items:center;gap:14px}
+.sim-progress .sp-label{font-size:10px;letter-spacing:.1em;color:var(--text-light);text-transform:uppercase;font-weight:600}
+.sim-progress .sp-bar{flex:1;height:5px;background:var(--bg-soft);border-radius:3px;overflow:hidden}
+.sim-progress .sp-bar i{display:block;height:100%;background:var(--blue);border-radius:3px;transition:width .4s}
+.sim-progress .sp-text{font-size:12px;color:var(--text-dim)}
+.sim-progress .sp-text b{color:var(--text)}
+
+/* 学员输入 */
+.sim-entry{display:flex;gap:10px;margin:8px 0 12px;flex-wrap:wrap;align-items:center}
+.sim-entry input{border:1px solid var(--line-strong);border-radius:var(--radius-sm);
+  padding:8px 14px;font-size:14px;width:200px}
+.sim-entry input:focus{outline:none;border-color:var(--blue)}
+
+/* 按钮 */
+.sim-btn{font-size:13px;padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--text);transition:.15s}
+.sim-btn:hover{border-color:var(--blue);color:var(--blue)}
+.sim-btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sim-btn.primary:hover{background:var(--blue-dark)}
+.sim-btn.danger{background:#fef2f2;border-color:#fecaca;color:#dc2626}
+.sim-btn.danger:hover{background:#fee2e2}
+.sim-btn:disabled{opacity:.4;cursor:default}
+
+/* ========== 3D 沉浸场景 ========== */
+.scene-container{
+  position:relative;width:100%;height:580px;
+  background:linear-gradient(to bottom,#87ceeb 0%,#b0d4e8 30%,#d4e8f0 55%,#e8edf3 75%,#c8d0d8 100%);
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line-strong);
+  box-shadow:var(--shadow-md);
+  cursor:grab;
+}
+.scene-container:active{cursor:grabbing}
+.scene-container.panning{cursor:grabbing}
+
+/* 远山 */
+.mountains{position:absolute;bottom:180px;left:0;right:0;height:120px;opacity:.3;pointer-events:none}
+
+/* SVG 场景 */
+.scene-svg{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+
+/* 装置交互 */
+.dev-group{cursor:pointer;transition:filter .2s,opacity .2s}
+.dev-group:hover{filter:brightness(1.2) drop-shadow(0 0 8px rgba(37,99,235,.5))}
+.dev-group.fault-active{animation:fault-blink 1s ease-in-out infinite}
+@keyframes fault-blink{0%,100%{filter:drop-shadow(0 0 4px rgba(220,38,38,.6))}
+  50%{filter:drop-shadow(0 0 14px rgba(220,38,38,.95)) brightness(1.3)}}
+.dev-group.done{opacity:.35}
+.dev-label{font-size:11px;fill:rgba(255,255,255,.85);pointer-events:none;
+  paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:2px;stroke-linejoin:round}
+
+/* 故障脉冲圈 */
+.fault-pulse{animation:pulse-ring 1.5s ease-out infinite}
+@keyframes pulse-ring{0%{r:6;opacity:.9}100%{r:22;opacity:0}}
+
+/* 漫游提示 */
+.walk-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:rgba(255,255,255,.7);background:rgba(0,0,0,.3);
+  padding:4px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+
+/* 操作提示 */
+.op-tip{font-size:12px;color:var(--text-dim);padding:12px 16px;
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0}
+.op-tip b{color:var(--text)}
+
+/* 装置信息弹窗 */
+.dev-pop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);
+  background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);
+  padding:24px;max-width:440px;width:90%;z-index:8000;box-shadow:0 20px 60px rgba(0,0,0,.2);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.dev-pop.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.dev-pop h3{margin:0 0 4px;font-size:18px}
+.dev-pop .pop-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;margin-bottom:12px}
+.dev-pop .pop-tag.ok{background:var(--green-soft);color:var(--green)}
+.dev-pop .pop-tag.fault{background:#fef2f2;color:#dc2626}
+.dev-pop .pop-desc{font-size:13px;color:var(--text);line-height:1.8;margin:8px 0}
+.dev-pop .pop-faults{margin-top:12px}
+.dev-pop .pop-faults li{font-size:12px;color:var(--text-dim);padding:4px 0;border-bottom:1px solid var(--line)}
+.dev-pop .pop-close{position:absolute;top:12px;right:14px;cursor:pointer;font-size:18px;color:var(--text-light)}
+.dev-pop .pop-actions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* 故障处理面板 */
+.fault-panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);
+  background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);
+  padding:24px;max-width:520px;width:92%;z-index:8100;box-shadow:0 20px 60px rgba(0,0,0,.2);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-height:85vh;overflow-y:auto}
+.fault-panel.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.fault-panel h3{margin:0 0 4px;font-size:18px}
+.fault-panel .fp-id{font-size:11px;color:var(--text-light);margin-bottom:14px}
+.fault-panel .fp-section{margin:12px 0}
+.fault-panel .fp-section h4{font-size:12px;color:var(--text-dim);margin-bottom:6px;letter-spacing:.05em}
+.fault-panel .fp-steps{padding-left:0;list-style:none}
+.fault-panel .fp-steps li{padding:6px 10px;margin:4px 0;border-radius:6px;font-size:13px;
+  cursor:pointer;transition:.15s;border:1px solid transparent}
+.fault-panel .fp-steps li:hover{background:var(--bg-soft)}
+.fault-panel .fp-steps li.checked{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+.fault-panel .fp-steps li.checked::before{content:'✓ ';font-weight:700}
+.fault-panel .fp-error{background:#fef2f2;border:1px solid #fecaca;color:#dc2626;
+  padding:8px 12px;border-radius:6px;font-size:12px;margin:8px 0}
+.fault-panel .fp-hint{background:var(--bg-soft);border:1px dashed var(--line-strong);
+  padding:10px 14px;border-radius:6px;font-size:12px;color:var(--text);margin:8px 0}
+.fault-panel .fp-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.fault-panel .fp-close{position:absolute;top:12px;right:14px;cursor:pointer;font-size:18px;color:var(--text-light)}
+
+/* 登高动画 */
+.climb-anim{position:fixed;top:0;left:0;right:0;bottom:0;z-index:8500;
+  background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.climb-anim.on{opacity:1;pointer-events:auto}
+.climb-anim .climb-text{color:#fff;font-size:16px;text-align:center}
+.climb-anim .climb-text .climb-icon{font-size:48px;display:block;margin-bottom:12px;animation:climb-bounce .8s ease-in-out infinite}
+@keyframes climb-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+@media(max-width:640px){
+  .scene-container{height:440px}
+  .dev-pop,.fault-panel{width:94%}
+  .sim-hero h1{font-size:22px}
+}
+</style>
 </head>
 <body data-page="sim">
 
-<!-- TODO 待定：虚拟仿真上线时间、负责人、是否用于比赛演示；确认前保持「规划中」，主内容区不加任何入口或链接 -->
-
 <a class="skip-link" href="#main">跳到主要内容</a>
 
-<!-- ============ 顶部导航（全站统一 5 项） ============ -->
 <nav class="navbar" id="siteNav" aria-label="主导航">
   <a class="nav-brand" href="index.html" aria-label="接触网施工安装课程学习站 首页">
     <span class="logo-dot" aria-hidden="true"></span>
@@ -34,101 +164,357 @@
 
 <main id="main" class="page-main page-fade">
 
-  <section class="page-hero">
+  <section class="sim-hero">
     <div class="container">
       <div class="breadcrumb" aria-label="当前位置">
-        <span>首页</span><span aria-hidden="true">/</span><span>虚拟仿真</span>
+        <a href="index.html">首页</a><span aria-hidden="true">/</span><span>虚拟仿真</span>
       </div>
-      <div class="label">VIRTUAL SIMULATION · PLANNED</div>
-      <h1>虚拟仿真</h1>
-      <p>这里只说明虚拟仿真模块的建设方向与内容边界。当前状态为「规划中」，不提供任何入口、跳转或外部链接。</p>
+      <div class="label">VIRTUAL SIMULATION</div>
+      <h1>虚拟仿真巡检</h1>
+      <p>面向铁路接触网检修工种的虚拟仿真教学系统。学员在虚拟场景中巡检接触网、发现故障、接近故障点并完成修正操作，系统记录全过程数据供教师查看。拖动场景左右查看，点击装置查看详情。</p>
     </div>
   </section>
 
-  <section class="sim-page-section">
-    <div class="container">
+  <section class="container">
+    <div class="sim-status-bar">
+      <span class="ss-chip">学员：<b id="stuName">未登录</b></span>
+      <span class="ss-chip">故障总数：<b id="totalFaults">0</b></span>
+      <span class="ss-chip">已处理：<b id="doneFaults">0</b></span>
+      <span class="ss-chip">已跳过：<b id="skipFaults">0</b></span>
+      <span class="ss-chip">耗时：<b id="elapsedTime">00:00</b></span>
+    </div>
+    <div class="sim-entry">
+      <input type="text" id="stuInput" placeholder="输入姓名后开始">
+      <button class="sim-btn primary" id="startBtn">开始巡检</button>
+      <button class="sim-btn" id="resetBtn" style="display:none">重新开始</button>
+    </div>
+  </section>
 
-      <div class="sim-banner">
-        <span class="sim-status">规划中 · 暂未开放</span>
-        <h2>把“看不清、做不了”的工序，搬进浏览器里反复练</h2>
-        <p>
-          接触网施工有大量高空、停电、封锁天窗和隐蔽工序，课堂与现场都很难让每位学习者反复上手。
-          虚拟仿真模块计划围绕九章内容，把关键工序的步骤、参数和判断做成可交互的练习；
-          目前仅完成方向规划，页面不提供进入按钮，也不链接任何外部平台。
-        </p>
-      </div>
+  <section class="container">
+    <div class="sim-progress">
+      <span class="sp-label">PROGRESS</span>
+      <div class="sp-bar"><i id="progBar" style="width:0%"></i></div>
+      <span class="sp-text" id="progText">0 / 0</span>
+    </div>
+  </section>
 
-      <div class="sim-grid">
-        <article class="sim-card">
-          <div class="sim-card-head">
-            <h3>方向一 · 工序流程演练</h3>
-            <span class="sim-pill">规划中</span>
-          </div>
-          <p>按施工顺序把“测量 → 开挖 → 打孔灌注 → 基础 → 立杆 → 装配 → 架线 → 调整 → 送电”拆成可点击的工步，练习下一步该做什么、先决条件是否满足。</p>
-          <ul>
-            <li>每步给出检查清单与常见错误提示</li>
-            <li>错误操作即时反馈，关联回学习页对应小节</li>
-            <li>先满足“流程不出错”，再谈速度</li>
-          </ul>
-        </article>
+  <!-- 3D 沉浸场景 -->
+  <section class="container">
+    <div class="scene-container" id="sceneContainer">
+      <svg class="scene-svg" id="sceneSvg" viewBox="0 0 1600 580" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="接触网虚拟仿真场景">
+        <!-- 天空渐变 -->
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#87ceeb"/>
+            <stop offset="40%" stop-color="#b0d4e8"/>
+            <stop offset="70%" stop-color="#d4e8f0"/>
+            <stop offset="100%" stop-color="#e8edf3"/>
+          </linearGradient>
+          <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c8d0d8"/>
+            <stop offset="100%" stop-color="#a0a8b0"/>
+          </linearGradient>
+        </defs>
 
-        <article class="sim-card">
-          <div class="sim-card-head">
-            <h3>方向二 · 悬挂参数可视化</h3>
-            <span class="sim-pill">规划中</span>
-          </div>
-          <p>用示意图呈现跨距、导高、拉出值、吊弦长度等参数变化对接触悬挂几何形态的影响，帮助理解“为什么调这里会动那里”。</p>
-          <ul>
-            <li>参数改变时同步显示几何关系变化</li>
-            <li>直观看到超限或硬点风险，而不是死记数值</li>
-            <li>具体限值以设计文件和现行验收标准为准</li>
-          </ul>
-        </article>
+        <!-- 远山 -->
+        <path d="M0,380 L200,320 L400,360 L600,310 L800,350 L1000,300 L1200,340 L1400,310 L1600,360 L1600,400 L0,400 Z" fill="#9ab0c4" opacity="0.25"/>
+        <path d="M0,390 L300,350 L500,370 L700,340 L900,365 L1100,345 L1300,370 L1500,350 L1600,375 L1600,400 L0,400 Z" fill="#8aa0b8" opacity="0.15"/>
 
-        <article class="sim-card">
-          <div class="sim-card-head">
-            <h3>方向三 · 典型场景判断</h3>
-            <span class="sim-pill">规划中</span>
-          </div>
-          <p>围绕区间、站场、隧道、桥梁四类场景，设计“发现异常—判断原因—选择处置”的情景题，与实验案例页互相呼应。</p>
-          <ul>
-            <li>覆盖断股、松脱、卡滞、侵限等常见问题</li>
-            <li>强调安全红线：该停工时必须停工</li>
-            <li>训练现场沟通与作业顺序意识</li>
-          </ul>
-        </article>
+        <!-- 地面 -->
+        <rect x="0" y="400" width="1600" height="180" fill="url(#ground)"/>
 
-        <article class="sim-card">
-          <div class="sim-card-head">
-            <h3>方向四 · 学习反馈与复盘</h3>
-            <span class="sim-pill">规划中</span>
-          </div>
-          <p>把每次练习中的错题、误操作和薄弱章节汇总成复盘清单，回到学习页的自测与术语卡进行针对性补强。</p>
-          <ul>
-            <li>按章节统计掌握情况，指出薄弱点</li>
-            <li>与现有进度记录思路保持一致，本地保存</li>
-            <li>不依赖后端服务，断网也能使用</li>
-          </ul>
-        </article>
-      </div>
+        <!-- 铁轨（两条，向远处收缩） -->
+        <path d="M100,580 L700,410 L900,410 L1500,580" fill="none" stroke="#64748b" stroke-width="3" opacity="0.6"/>
+        <path d="M160,580 L760,415 L840,415 L1460,580" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.5"/>
+        <!-- 枕木 -->
+        <g opacity="0.3">
+          <line x1="120" y1="570" x2="170" y2="570" stroke="#64748b" stroke-width="3"/>
+          <line x1="180" y1="555" x2="230" y2="555" stroke="#64748b" stroke-width="3"/>
+          <line x1="240" y1="540" x2="290" y2="540" stroke="#64748b" stroke-width="3"/>
+          <line x1="300" y1="525" x2="350" y2="525" stroke="#64748b" stroke-width="3"/>
+          <line x1="360" y1="510" x2="410" y2="510" stroke="#64748b" stroke-width="3"/>
+          <line x1="420" y1="495" x2="470" y2="495" stroke="#64748b" stroke-width="2.5"/>
+          <line x1="480" y1="480" x2="530" y2="480" stroke="#64748b" stroke-width="2.5"/>
+          <line x1="540" y1="465" x2="590" y2="465" stroke="#64748b" stroke-width="2"/>
+          <line x1="600" y1="450" x2="650" y2="450" stroke="#64748b" stroke-width="2"/>
+          <line x1="660" y1="438" x2="710" y2="438" stroke="#64748b" stroke-width="2"/>
+          <line x1="720" y1="425" x2="770" y2="425" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="780" y1="418" x2="830" y2="418" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="840" y1="412" x2="890" y2="412" stroke="#64748b" stroke-width="1"/>
+          <line x1="900" y1="408" x2="950" y2="408" stroke="#64748b" stroke-width="1"/>
+          <line x1="960" y1="406" x2="1010" y2="406" stroke="#64748b" stroke-width="1"/>
+          <line x1="1020" y1="404" x2="1070" y2="404" stroke="#64748b" stroke-width="1"/>
+          <line x1="1080" y1="402" x2="1130" y2="402" stroke="#64748b" stroke-width="0.8"/>
+          <line x1="1140" y1="401" x2="1200" y2="401" stroke="#64748b" stroke-width="0.8"/>
+          <line x1="1210" y1="400" x2="1300" y2="400" stroke="#64748b" stroke-width="0.6"/>
+          <line x1="1320" y1="400" x2="1450" y2="400" stroke="#64748b" stroke-width="0.5"/>
+          <line x1="1470" y1="400" x2="1580" y2="400" stroke="#64748b" stroke-width="0.4"/>
+        </g>
 
-      <div class="sim-note">
-        说明：以上为虚拟仿真模块的建设方向，不代表已有可用功能；具体内容、上线时间与使用方式将另行通知。
-        当前页面不提供仿真入口，也不包含任何跳转链接。
-      </div>
+        <!-- ===== 支柱1（近处，大） ===== -->
+        <g class="dev-group" data-dev="pole1">
+          <rect x="148" y="80" width="14" height="320" fill="#94a3b8" rx="2"/>
+          <rect x="142" y="75" width="26" height="10" fill="#64748b" rx="2"/>
+          <text class="dev-label" x="170" y="100">支柱</text>
+        </g>
 
+        <!-- 支柱1 腕臂 -->
+        <g class="dev-group" data-dev="arm1">
+          <line x1="162" y1="88" x2="250" y2="55" stroke="#475569" stroke-width="4"/>
+          <line x1="162" y1="88" x2="162" y2="45" stroke="#475569" stroke-width="4"/>
+          <circle cx="250" cy="55" r="5" fill="#475569"/>
+          <circle cx="162" cy="45" r="5" fill="#475569"/>
+          <text class="dev-label" x="255" y="50">腕臂</text>
+        </g>
+
+        <!-- 支柱1 定位器 -->
+        <g class="dev-group" data-dev="positioner1">
+          <line x1="250" y1="55" x2="275" y2="42" stroke="#3b82f6" stroke-width="3"/>
+          <line x1="275" y1="42" x2="295" y2="48" stroke="#3b82f6" stroke-width="3"/>
+          <circle cx="275" cy="42" r="4" fill="#3b82f6"/>
+          <text class="dev-label" x="302" y="38">定位器</text>
+        </g>
+
+        <!-- 支柱1 绝缘子 -->
+        <g class="dev-group" data-dev="insulator1">
+          <ellipse cx="250" cy="55" rx="8" ry="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+          <ellipse cx="162" cy="45" rx="8" ry="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+          <text class="dev-label" x="258" y="68">绝缘子</text>
+        </g>
+
+        <!-- ===== 支柱2（中景） ===== -->
+        <g class="dev-group" data-dev="pole2">
+          <rect x="448" y="120" width="10" height="280" fill="#94a3b8" rx="2"/>
+          <rect x="443" y="116" width="20" height="8" fill="#64748b" rx="2"/>
+          <text class="dev-label" x="465" y="135">支柱</text>
+        </g>
+
+        <!-- 支柱2 腕臂 -->
+        <g class="dev-group" data-dev="arm2">
+          <line x1="458" y1="124" x2="520" y2="95" stroke="#475569" stroke-width="3"/>
+          <line x1="458" y1="124" x2="458" y2="85" stroke="#475569" stroke-width="3"/>
+          <circle cx="520" cy="95" r="4" fill="#475569"/>
+          <circle cx="458" cy="85" r="4" fill="#475569"/>
+          <text class="dev-label" x="525" y="90">腕臂</text>
+        </g>
+
+        <!-- 支柱2 定位器 -->
+        <g class="dev-group" data-dev="positioner2">
+          <line x1="520" y1="95" x2="540" y2="82" stroke="#3b82f6" stroke-width="2.5"/>
+          <line x1="540" y1="82" x2="558" y2="88" stroke="#3b82f6" stroke-width="2.5"/>
+          <text class="dev-label" x="562" y="78">定位器</text>
+        </g>
+
+        <!-- 支柱2 绝缘子 -->
+        <g class="dev-group" data-dev="insulator2">
+          <ellipse cx="520" cy="95" rx="6" ry="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+          <text class="dev-label" x="528" y="108">绝缘子</text>
+        </g>
+
+        <!-- ===== 支柱3（中远景） ===== -->
+        <g class="dev-group" data-dev="pole3">
+          <rect x="748" y="155" width="8" height="245" fill="#94a3b8" rx="2"/>
+          <rect x="744" y="152" width="16" height="6" fill="#64748b" rx="1"/>
+          <text class="dev-label" x="762" y="170">支柱</text>
+        </g>
+
+        <!-- 支柱3 腕臂 -->
+        <g class="dev-group" data-dev="arm3">
+          <line x1="756" y1="158" x2="800" y2="130" stroke="#475569" stroke-width="2.5"/>
+          <line x1="756" y1="158" x2="756" y2="120" stroke="#475569" stroke-width="2.5"/>
+          <circle cx="800" cy="130" r="3" fill="#475569"/>
+          <text class="dev-label" x="805" y="125">腕臂</text>
+        </g>
+
+        <!-- 支柱3 定位器 -->
+        <g class="dev-group" data-dev="positioner3">
+          <line x1="800" y1="130" x2="815" y2="120" stroke="#3b82f6" stroke-width="2"/>
+          <text class="dev-label" x="820" y="115">定位器</text>
+        </g>
+
+        <!-- ===== 支柱4（远景） ===== -->
+        <g class="dev-group" data-dev="pole4">
+          <rect x="1048" y="185" width="6" height="215" fill="#94a3b8" rx="1"/>
+          <rect x="1045" y="183" width="12" height="5" fill="#64748b" rx="1"/>
+          <text class="dev-label" x="1060" y="200">支柱</text>
+        </g>
+
+        <!-- 支柱4 腕臂 -->
+        <g class="dev-group" data-dev="arm4">
+          <line x1="1054" y1="188" x2="1085" y2="165" stroke="#475569" stroke-width="2"/>
+          <circle cx="1085" cy="165" r="2.5" fill="#475569"/>
+          <text class="dev-label" x="1090" y="160">腕臂</text>
+        </g>
+
+        <!-- ===== 支柱5（最远） ===== -->
+        <g class="dev-group" data-dev="pole5">
+          <rect x="1320" y="210" width="5" height="190" fill="#94a3b8" rx="1"/>
+          <rect x="1317" y="208" width="11" height="4" fill="#64748b" rx="1"/>
+          <text class="dev-label" x="1330" y="225">支柱</text>
+        </g>
+
+        <!-- ===== 承力索（贯穿全部支柱，向远处收敛） ===== -->
+        <g class="dev-group" data-dev="catenary">
+          <path d="M162,88 Q310,70 458,124 Q610,105 756,158 Q900,140 1054,188 Q1200,170 1322,210" fill="none" stroke="#334155" stroke-width="3.5"/>
+          <path d="M162,88 Q310,70 458,124 Q610,105 756,158 Q900,140 1054,188 Q1200,170 1322,210" fill="none" stroke="#475569" stroke-width="1" opacity="0.5"/>
+          <text class="dev-label" x="660" y="100">承力索</text>
+        </g>
+
+        <!-- ===== 接触线（在承力索下方，向远处收敛） ===== -->
+        <g class="dev-group" data-dev="contact">
+          <path d="M162,115 Q310,100 458,148 Q610,130 756,178 Q900,160 1054,205 Q1200,185 1322,225" fill="none" stroke="#1e40af" stroke-width="2.5"/>
+          <text class="dev-label" x="660" y="130">接触线</text>
+        </g>
+
+        <!-- ===== 吊弦（连接承力索和接触线） ===== -->
+        <g class="dev-group" data-dev="hanger">
+          <line x1="220" y1="78" x2="220" y2="112" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="280" y1="72" x2="280" y2="108" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="340" y1="70" x2="340" y2="106" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="400" y1="70" x2="400" y2="108" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="500" y1="108" x2="500" y2="140" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="560" y1="100" x2="560" y2="136" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="620" y1="98" x2="620" y2="134" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="680" y1="100" x2="680" y2="136" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="780" y1="140" x2="780" y2="172" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="840" y1="135" x2="840" y2="168" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="900" y1="132" x2="900" y2="165" stroke="#64748b" stroke-width="1"/>
+          <line x1="960" y1="135" x2="960" y2="168" stroke="#64748b" stroke-width="1"/>
+          <line x1="1020" y1="138" x2="1020" y2="170" stroke="#64748b" stroke-width="0.8"/>
+          <line x1="1080" y1="165" x2="1080" y2="195" stroke="#64748b" stroke-width="0.8"/>
+          <line x1="1140" y1="160" x2="1140" y2="192" stroke="#64748b" stroke-width="0.6"/>
+          <line x1="1200" y1="158" x2="1200" y2="188" stroke="#64748b" stroke-width="0.6"/>
+          <line x1="1260" y1="155" x2="1260" y2="185" stroke="#64748b" stroke-width="0.5"/>
+          <text class="dev-label" x="1060" y="155">吊弦</text>
+        </g>
+
+        <!-- ===== 补偿装置（下锚坠砣）左端 ===== -->
+        <g class="dev-group" data-dev="compensator1">
+          <rect x="138" y="110" width="16" height="50" fill="#94a3b8" rx="2"/>
+          <rect x="134" y="158" width="24" height="12" fill="#64748b" rx="2"/>
+          <line x1="146" y1="110" x2="146" y2="88" stroke="#475569" stroke-width="2"/>
+          <text class="dev-label" x="105" y="135">坠砣</text>
+        </g>
+
+        <!-- 补偿装置 右端 -->
+        <g class="dev-group" data-dev="compensator2">
+          <rect x="1318" y="210" width="12" height="35" fill="#94a3b8" rx="1"/>
+          <rect x="1315" y="243" width="18" height="8" fill="#64748b" rx="1"/>
+          <line x1="1324" y1="210" x2="1324" y2="188" stroke="#475569" stroke-width="1.5"/>
+          <text class="dev-label" x="1290" y="225">坠砣</text>
+        </g>
+
+        <!-- ===== 隔离开关 ===== -->
+        <g class="dev-group" data-dev="isolator">
+          <rect x="380" y="65" width="22" height="16" fill="#f59e0b" rx="2"/>
+          <line x1="391" y1="65" x2="391" y2="50" stroke="#475569" stroke-width="2"/>
+          <text class="dev-label" x="408" y="60">隔离开关</text>
+        </g>
+
+        <!-- ===== 避雷器 ===== -->
+        <g class="dev-group" data-dev="arrester">
+          <rect x="680" y="92" width="14" height="22" fill="#10b981" rx="2"/>
+          <line x1="687" y1="92" x2="687" y2="78" stroke="#475569" stroke-width="2"/>
+          <text class="dev-label" x="700" y="95">避雷器</text>
+        </g>
+
+        <!-- ===== 中心锚结 ===== -->
+        <g class="dev-group" data-dev="centeranchor">
+          <line x1="756" y1="158" x2="756" y2="178" stroke="#8b5cf6" stroke-width="2.5" stroke-dasharray="4 2"/>
+          <circle cx="756" cy="168" r="6" fill="#8b5cf6" opacity="0.7"/>
+          <text class="dev-label" x="765" y="175">中心锚结</text>
+        </g>
+
+        <!-- ===== 电连接 ===== -->
+        <g class="dev-group" data-dev="connector">
+          <path d="M500,108 Q510,95 520,88" fill="none" stroke="#f97316" stroke-width="2"/>
+          <circle cx="520" cy="88" r="4" fill="#f97316"/>
+          <text class="dev-label" x="528" y="85">电连接</text>
+        </g>
+
+        <!-- ===== 道岔区线岔 ===== -->
+        <g class="dev-group" data-dev="turnout">
+          <path d="M340,106 Q350,95 360,88" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <path d="M340,106 Q345,98 355,92" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <text class="dev-label" x="365" y="95">线岔</text>
+        </g>
+
+        <!-- 硬横跨 -->
+        <g class="dev-group" data-dev="hardcross">
+          <rect x="155" y="85" width="310" height="5" fill="#64748b" rx="1" opacity="0.7"/>
+          <rect x="455" y="120" width="305" height="4" fill="#64748b" rx="1" opacity="0.6"/>
+          <text class="dev-label" x="280" y="80">硬横跨</text>
+        </g>
+
+        <!-- 故障标记容器 -->
+        <g id="faultMarkers"></g>
+      </svg>
+      <div class="walk-hint">拖动场景左右查看 · 点击装置查看详情 · 红色闪烁为故障</div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="op-tip">
+      <b>操作流程：</b> 拖动场景查看 → 点击装置查看信息 → 发现红色闪烁的故障装置 → 点击故障装置开始处理 → 判断故障类型 → 按步骤完成修正 → 提示/跳过可选
     </div>
   </section>
 
 </main>
 
-<!-- ============ 页脚 ============ -->
+<!-- 装置信息弹窗 -->
+<div class="dev-pop" id="devPop">
+  <span class="pop-close" onclick="closeDevPop()">&times;</span>
+  <h3 id="popTitle">装置名称</h3>
+  <span class="pop-tag" id="popTag">正常</span>
+  <p class="pop-desc" id="popDesc"></p>
+  <ul class="pop-faults" id="popFaults"></ul>
+  <div class="pop-actions" id="popActions"></div>
+</div>
+
+<!-- 故障处理面板 -->
+<div class="fault-panel" id="faultPanel">
+  <span class="fp-close" onclick="closeFaultPanel()">&times;</span>
+  <h3 id="fpTitle">故障处理</h3>
+  <div class="fp-id" id="fpId"></div>
+  <div class="fp-section">
+    <h4>故障描述</h4>
+    <p id="fpDesc" style="font-size:13px;color:var(--text);line-height:1.7"></p>
+  </div>
+  <div class="fp-section">
+    <h4>判断故障类型</h4>
+    <select id="fpIdentify" style="width:100%;padding:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-size:13px;margin-top:4px">
+      <option value="">-- 请选择故障类型 --</option>
+    </select>
+  </div>
+  <div class="fp-section" id="fpStepsSection" style="display:none">
+    <h4>修正操作（按顺序完成）</h4>
+    <ul class="fp-steps" id="fpSteps"></ul>
+  </div>
+  <div class="fp-section" id="fpHintSection" style="display:none">
+    <div class="fp-hint" id="fpHintText"></div>
+  </div>
+  <div id="fpErrorBox"></div>
+  <div class="fp-actions">
+    <button class="sim-btn" id="fpHintBtn" onclick="showHint()">提示</button>
+    <button class="sim-btn" id="fpSkipBtn" onclick="skipFault()">暂时跳过</button>
+    <button class="sim-btn primary" id="fpConfirmBtn" onclick="confirmFault()" disabled>确认修正</button>
+  </div>
+</div>
+
+<!-- 登高动画 -->
+<div class="climb-anim" id="climbAnim">
+  <div class="climb-text">
+    <span class="climb-icon">⬆</span>
+    正在登高接近故障点...
+  </div>
+</div>
+
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand footer-col">
         <h4><span class="logo-dot"></span>接触网施工安装 · 课程学习站</h4>
-        <p>南京铁道职业技术学院 · 接触网施工安装课程组，面向电气化铁路接触网施工岗位的系统化学习站点：小白看得懂，技术人员有得挖，全站离线可用。</p>
+        <p>南京铁道职业技术学院 · 接触网施工安装课程组，面向电气化铁路接触网施工岗位的系统化学习站点。</p>
       </div>
       <div class="footer-col">
         <h5>课程导航</h5>
@@ -136,7 +522,7 @@
         <a href="learn.html">九章学习</a>
         <a href="graph.html">知识图谱</a>
         <a href="cases.html">实验 / 案例</a>
-        <a href="sim.html">虚拟仿真（规划中）</a>
+        <a href="sim.html">虚拟仿真</a>
       </div>
       <div class="footer-col">
         <h5>快速入口</h5>
@@ -145,7 +531,6 @@
         <a href="learn.html#ch9">第9章 设备安装与送电试验</a>
       </div>
     </div>
-    <div class="footer-ai-note">AI 助手基于《铁路电力牵引供电设计规范》知识库，可查询技术标准、施工工艺、设备参数</div>
     <div class="footer-bottom">
       © 2026 南京铁道职业技术学院 · 接触网施工安装课程组 · 本站为教学与比赛用途 · 内容持续更新中
     </div>
@@ -154,5 +539,295 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/agent.js"></script>
+
+<script>
+/* ========== 装置数据库 ========== */
+var DEVICES = {
+  pole1:{name:'支柱',desc:'接触网支柱，承受悬挂载荷，材质常用预应力混凝土或钢柱。近处可见柱身和柱顶帽。',faults:['支柱倾斜','基础松动']},
+  pole2:{name:'支柱',desc:'接触网支柱，承受悬挂载荷。',faults:['支柱倾斜','基础松动']},
+  pole3:{name:'支柱',desc:'接触网支柱，承受悬挂载荷。',faults:['支柱倾斜','基础松动']},
+  pole4:{name:'支柱',desc:'远处接触网支柱。',faults:['支柱倾斜']},
+  pole5:{name:'支柱',desc:'最远处接触网支柱。',faults:['支柱倾斜']},
+  hardcross:{name:'硬横跨',desc:'跨越大股道或多线区段的横梁结构，将悬挂载荷传递到两侧支柱。',faults:['横梁变形','螺栓松动']},
+  arm1:{name:'腕臂装置',desc:'由腕臂、定位管、定位器组成，支撑并定位接触线。近处可见完整结构。',faults:['腕臂弯曲','定位管脱落']},
+  arm2:{name:'腕臂装置',desc:'由腕臂、定位管、定位器组成。',faults:['腕臂弯曲','定位管脱落']},
+  arm3:{name:'腕臂装置',desc:'由腕臂、定位管、定位器组成。',faults:['腕臂弯曲']},
+  arm4:{name:'腕臂装置',desc:'远处腕臂装置。',faults:['腕臂弯曲']},
+  positioner1:{name:'定位器',desc:'将接触线固定在定位管上，控制拉出值。近处可见定位器角度和拉出值方向。',faults:['定位器偏移','定位器折断']},
+  positioner2:{name:'定位器',desc:'将接触线固定在定位管上。',faults:['定位器偏移']},
+  positioner3:{name:'定位器',desc:'远处定位器。',faults:['定位器偏移']},
+  catenary:{name:'承力索',desc:'承受接触悬挂全部载荷的线索，通过吊弦悬挂接触线。沿支柱顶部贯穿，向远处延伸。',faults:['线索烧伤','断股']},
+  contact:{name:'接触线',desc:'向受电弓传递电能的导线，直接影响受流质量。在承力索下方平行延伸。',faults:['磨耗超标','断线']},
+  hanger:{name:'吊弦',desc:'连接承力索和接触线的线索，调节接触线高度和弹性。近处可见多根吊弦均匀分布。',faults:['吊弦脱落','吊弦间距超标']},
+  compensator1:{name:'补偿装置（下锚坠砣）',desc:'温度变化时自动调整线索张力，坠砣提供恒定张力。近处可见坠砣和导杆。',faults:['坠砣卡滞','补偿行程不足']},
+  compensator2:{name:'补偿装置（下锚坠砣）',desc:'温度变化时自动调整线索张力。远处可见坠砣。',faults:['坠砣卡滞']},
+  isolator:{name:'隔离开关',desc:'切断供电回路的开关设备，用于检修时断电隔离。黄色标识。',faults:['接触不良','操作机构卡滞']},
+  arrester:{name:'避雷器',desc:'限制雷电过电压，保护设备绝缘。绿色标识。',faults:['避雷器击穿','接地不良']},
+  insulator1:{name:'绝缘子',desc:'将带电体与支柱绝缘隔离，承受机械和电气载荷。近处可见双串绝缘子。',faults:['绝缘子破损','污秽放电']},
+  insulator2:{name:'绝缘子',desc:'将带电体与支柱绝缘隔离。',faults:['绝缘子破损']},
+  centeranchor:{name:'中心锚结',desc:'防止线索向两端窜动的固定装置，保证张力分布均匀。紫色标识。',faults:['中心锚结脱落','张力不平衡']},
+  connector:{name:'电连接',desc:'连接承力索与接触线或其他线索的电气连接件。橙色标识。',faults:['电连接松动','接触电阻超标']},
+  turnout:{name:'道岔区线岔',desc:'道岔区接触线交叉装置，保证受电弓安全过渡。红色虚线标识。',faults:['线岔间隙超标','始触区偏移']}
+};
+
+/* ========== 故障库 ========== */
+var FAULTS = [
+  {id:'F01',dev:'hanger',name:'吊弦脱落',desc:'吊弦与承力索连接处脱落，接触线高度异常。',
+   steps:['验电确认停电','拆除脱落吊弦','安装新吊弦并调整长度','紧固连接螺栓','复核接触线高度'],
+   hint1:'检查吊弦与承力索连接处。',hint2:'1.验电 2.拆除脱落吊弦 3.安装新吊弦 4.紧固螺栓 5.复核高度',
+   error:'未验电即作业'},
+  {id:'F02',dev:'positioner1',name:'定位器偏移',desc:'定位器角度或拉出值偏离设计值。',
+   steps:['测量当前拉出值','松开定位器固定螺母','调整定位器角度','紧固螺母并复核'],
+   hint1:'检查定位器角度和拉出值。',hint2:'1.测量拉出值 2.松开螺母 3.调整角度 4.紧固并复核',
+   error:''},
+  {id:'F03',dev:'insulator1',name:'绝缘子破损',desc:'绝缘子出现裂纹或破损，存在闪络风险。',
+   steps:['验电确认停电','拆除破损绝缘子','安装新绝缘子','紧固并检查绝缘电阻'],
+   hint1:'检查绝缘子外观。',hint2:'1.验电 2.拆除破损绝缘子 3.安装新绝缘子 4.紧固并测绝缘',
+   error:'破损未更换即送电'},
+  {id:'F04',dev:'contact',name:'接触线磨耗超标',desc:'接触线磨耗超过允许值，需更换。',
+   steps:['测量磨耗量确认超标','申请天窗点','切除磨耗段','压接新线索','调整张力'],
+   hint1:'检查接触线磨耗量。',hint2:'1.测磨耗 2.申请天窗 3.切除 4.压接新线 5.调张力',
+   error:''},
+  {id:'F05',dev:'compensator1',name:'坠砣卡滞',desc:'坠砣升降卡滞，补偿装置失效。',
+   steps:['检查坠砣行程','清理卡滞异物','调整坠砣位置','测试补偿行程'],
+   hint1:'检查坠砣升降是否顺畅。',hint2:'1.查行程 2.清异物 3.调位置 4.测试',
+   error:''},
+  {id:'F06',dev:'isolator',name:'隔离开关接触不良',desc:'隔离开关触点氧化或松动，接触电阻超标。',
+   steps:['断开隔离开关','清洁触点氧化层','紧固连接螺栓','测量接触电阻'],
+   hint1:'检查隔离开关触点状态。',hint2:'1.断开开关 2.清洁触点 3.紧固螺栓 4.测电阻',
+   error:'未断开即操作'},
+  {id:'F07',dev:'catenary',name:'线索烧伤',desc:'承力索出现烧伤痕迹，需切除并压接新线。',
+   steps:['验电确认停电','标记烧伤段范围','切除烧伤段线索','压接新线索','调整张力并复核'],
+   hint1:'检查承力索表面有无烧伤痕迹。',hint2:'1.验电 2.标记范围 3.切除 4.压接 5.调张力',
+   error:'烧伤未处理即送电'}
+];
+
+/* ========== 状态 ========== */
+var state = {student:'',running:false,startTime:0,elapsedTimer:null,activeFaults:[],currentFault:null,hintsUsed:0,hintLevel:0};
+var STORAGE_KEY = 'ocs-sim-v1';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function saveState(){
+  if(!state.student) return;
+  var data = {student:state.student,startTime:state.startTime,
+    faults:state.activeFaults.map(function(f){return{id:f.id,status:f.status,identified:f.identified,corrected:f.corrected,hintsUsed:f.hintsUsed,errors:f.errors,timeSpent:f.timeSpent}})};
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(e){}
+}
+
+function loadState(){
+  try{var raw=localStorage.getItem(STORAGE_KEY);return raw?JSON.parse(raw):null}catch(e){return null}
+}
+
+/* ========== 场景拖动 ========== */
+(function(){
+  var container = $('sceneContainer');
+  var svg = $('sceneSvg');
+  var isDown = false, startX = 0, scrollLeft = 0;
+
+  container.addEventListener('mousedown',function(e){
+    if(e.target.closest('.dev-group')) return;
+    isDown = true; startX = e.pageX - container.offsetLeft; scrollLeft = container.scrollLeft;
+    container.classList.add('panning');
+  });
+  container.addEventListener('mouseleave',function(){isDown=false;container.classList.remove('panning')});
+  container.addEventListener('mouseup',function(){isDown=false;container.classList.remove('panning')});
+  container.addEventListener('mousemove',function(e){
+    if(!isDown) return;
+    e.preventDefault();
+    var x = e.pageX - container.offsetLeft;
+    var walk = (x - startX) * 1.5;
+    container.scrollLeft = scrollLeft - walk;
+  });
+
+  // 触摸
+  container.addEventListener('touchstart',function(e){
+    if(e.target.closest('.dev-group')) return;
+    isDown = true; startX = e.touches[0].pageX - container.offsetLeft; scrollLeft = container.scrollLeft;
+  },{passive:true});
+  container.addEventListener('touchend',function(){isDown=false});
+  container.addEventListener('touchmove',function(e){
+    if(!isDown) return;
+    var x = e.touches[0].pageX - container.offsetLeft;
+    var walk = (x - startX) * 1.5;
+    container.scrollLeft = scrollLeft - walk;
+  },{passive:true});
+})();
+
+/* ========== 开始巡检 ========== */
+$('startBtn').addEventListener('click',function(){
+  var name = $('stuInput').value.trim();
+  if(!name){alert('请输入姓名');return}
+  state.student = name; $('stuName').textContent = name;
+  $('startBtn').style.display='none'; $('stuInput').style.display='none'; $('resetBtn').style.display='inline-block';
+  var shuffled = FAULTS.slice().sort(function(){return Math.random()-0.5});
+  state.activeFaults = shuffled.slice(0,4).map(function(f){return{id:f.id,status:'pending',identified:false,corrected:false,hintsUsed:0,errors:[],timeSpent:0}});
+  state.startTime = Date.now(); state.running = true;
+  state.elapsedTimer = setInterval(updateElapsed,1000);
+  renderFaultMarkers(); updateStatus(); saveState();
+});
+
+$('resetBtn').addEventListener('click',function(){
+  if(!confirm('确定重新开始？当前进度将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY); location.reload();
+});
+
+function updateElapsed(){
+  var s = Math.floor((Date.now()-state.startTime)/1000);
+  var m = Math.floor(s/60);
+  $('elapsedTime').textContent = (m<10?'0':'')+m+':'+(s%60<10?'0':'')+s%60;
+}
+
+/* ========== 渲染故障标记 ========== */
+function renderFaultMarkers(){
+  var g = $('faultMarkers'); g.innerHTML = '';
+  state.activeFaults.forEach(function(f){
+    if(f.status==='done') return;
+    var fault = FAULTS.find(function(x){return x.id===f.id});
+    var el = document.querySelector('[data-dev="'+fault.dev+'"]');
+    if(!el) return;
+    var bbox = el.getBBox();
+    var cx = bbox.x + bbox.width/2, cy = bbox.y + bbox.height/2;
+    var marker = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    marker.setAttribute('cx',cx); marker.setAttribute('cy',cy);
+    marker.setAttribute('r','6'); marker.setAttribute('fill','none');
+    marker.setAttribute('stroke','#dc2626'); marker.setAttribute('stroke-width','2');
+    marker.setAttribute('class','fault-pulse'); marker.setAttribute('data-fault',f.id);
+    g.appendChild(marker);
+    var devEl = document.querySelector('[data-dev="'+fault.dev+'"]');
+    if(devEl) devEl.classList.add('fault-active');
+  });
+}
+
+/* ========== 装置点击 ========== */
+document.querySelectorAll('.dev-group').forEach(function(el){
+  el.addEventListener('click',function(e){
+    e.stopPropagation();
+    showDevPop(el.dataset.dev);
+  });
+});
+
+function showDevPop(devId){
+  var dev = DEVICES[devId]; if(!dev) return;
+  var fault = state.activeFaults.find(function(f){return f.status!=='done' && FAULTS.find(function(x){return x.id===f.id}).dev===devId});
+  $('popTitle').textContent = dev.name;
+  $('popDesc').textContent = dev.desc;
+  var tag = $('popTag');
+  if(fault){tag.className='pop-tag fault';tag.textContent='存在故障'}
+  else{tag.className='pop-tag ok';tag.textContent='正常'}
+  var fHtml = '<b>常见故障：</b>'; dev.faults.forEach(function(f){fHtml+='<li>'+esc(f)+'</li>'});
+  $('popFaults').innerHTML = fHtml;
+  var actions = $('popActions'); actions.innerHTML = '';
+  if(fault){
+    var btn = document.createElement('button'); btn.className='sim-btn danger';
+    btn.textContent='开始处理故障'; btn.onclick=function(){closeDevPop();openFaultPanel(fault)};
+    actions.appendChild(btn);
+  }
+  var closeBtn = document.createElement('button'); closeBtn.className='sim-btn';
+  closeBtn.textContent='关闭'; closeBtn.onclick=closeDevPop; actions.appendChild(closeBtn);
+  $('devPop').classList.add('on');
+}
+function closeDevPop(){$('devPop').classList.remove('on')}
+
+/* ========== 故障处理面板 ========== */
+function openFaultPanel(fault){
+  var fdata = FAULTS.find(function(x){return x.id===fault.id});
+  state.currentFault = fault; state.hintsUsed = 0; state.hintLevel = 0;
+  $('fpTitle').textContent = fdata.name;
+  $('fpId').textContent = fdata.id + ' · ' + DEVICES[fdata.dev].name;
+  $('fpDesc').textContent = fdata.desc;
+  var sel = $('fpIdentify');
+  sel.innerHTML = '<option value="">-- 请选择故障类型 --</option>';
+  FAULTS.forEach(function(f){var opt=document.createElement('option');opt.value=f.name;opt.textContent=f.name;sel.appendChild(opt)});
+  sel.value = '';
+  $('fpStepsSection').style.display='none'; $('fpHintSection').style.display='none'; $('fpErrorBox').innerHTML='';
+  $('fpHintBtn').disabled=false; $('fpSkipBtn').disabled=false; $('fpConfirmBtn').disabled=true;
+  $('faultPanel').classList.add('on');
+}
+function closeFaultPanel(){$('faultPanel').classList.remove('on');state.currentFault=null}
+
+$('fpIdentify').addEventListener('change',function(){
+  if(!state.currentFault) return;
+  var fdata = FAULTS.find(function(x){return x.id===state.currentFault.id});
+  if(this.value===fdata.name){
+    state.currentFault.identified = true;
+    $('fpStepsSection').style.display='block'; $('fpConfirmBtn').disabled=false;
+    renderSteps(fdata);
+  } else {
+    $('fpErrorBox').innerHTML = '<div class="fp-error">故障类型判断错误，请重新选择。</div>';
+  }
+});
+
+function renderSteps(fdata){
+  var ul = $('fpSteps'); ul.innerHTML = '';
+  fdata.steps.forEach(function(step,i){
+    var li = document.createElement('li'); li.textContent = (i+1)+'. '+step;
+    li.addEventListener('click',function(){li.classList.toggle('checked')});
+    ul.appendChild(li);
+  });
+}
+
+function showHint(){
+  if(!state.currentFault) return;
+  var fdata = FAULTS.find(function(x){return x.id===state.currentFault.id});
+  state.hintsUsed++; state.hintLevel++;
+  $('fpHintSection').style.display='block';
+  if(state.hintLevel===1){$('fpHintText').innerHTML='<b>提示1：</b>'+esc(fdata.hint1)}
+  else{$('fpHintText').innerHTML='<b>提示2：</b>'+esc(fdata.hint2)}
+  if(state.hintLevel>=2){$('fpHintBtn').disabled=true}
+}
+
+function skipFault(){
+  if(!state.currentFault) return;
+  if(!confirm('确定跳过此故障？跳过后可交由下一位学员继续完成。')) return;
+  state.currentFault.status = 'skipped'; closeFaultPanel();
+  renderFaultMarkers(); updateStatus(); saveState();
+}
+
+function confirmFault(){
+  if(!state.currentFault) return;
+  var fdata = FAULTS.find(function(x){return x.id===state.currentFault.id});
+  if(fdata.error){if(!confirm('安全提醒：'+fdata.error+'。确定已按规范操作？')) return}
+  var items = $('fpSteps').querySelectorAll('li'); var unchecked = [];
+  items.forEach(function(li,i){if(!li.classList.contains('checked'))unchecked.push(fdata.steps[i])});
+  if(unchecked.length>0){
+    if(!confirm('还有 '+unchecked.length+' 步未完成：\n'+unchecked.join('\n')+'\n\n确定提交？')) return;
+    state.currentFault.errors.push('步骤未完成即提交');
+  }
+  $('climbAnim').classList.add('on');
+  setTimeout(function(){
+    $('climbAnim').classList.remove('on');
+    state.currentFault.status='done'; state.currentFault.corrected=true;
+    state.currentFault.timeSpent = Math.floor((Date.now()-state.startTime)/1000);
+    closeFaultPanel(); renderFaultMarkers(); updateStatus(); saveState();
+    var allDone = state.activeFaults.every(function(f){return f.status==='done'});
+    if(allDone){alert('全部故障处理完成！耗时 '+$('elapsedTime').textContent+'，使用提示 '+state.hintsUsed+' 次。')}
+  },1500);
+}
+
+/* ========== 状态更新 ========== */
+function updateStatus(){
+  var total = state.activeFaults.length;
+  var done = state.activeFaults.filter(function(f){return f.status==='done'}).length;
+  var skipped = state.activeFaults.filter(function(f){return f.status==='skipped'}).length;
+  $('totalFaults').textContent = total; $('doneFaults').textContent = done; $('skipFaults').textContent = skipped;
+  var pct = total ? Math.round(done/total*100) : 0;
+  $('progBar').style.width = pct+'%'; $('progText').textContent = done+' / '+total;
+}
+
+/* ========== 恢复 ========== */
+(function(){
+  var saved = loadState();
+  if(saved && saved.student && saved.faults){
+    state.student = saved.student; state.startTime = saved.startTime; state.activeFaults = saved.faults;
+    $('stuName').textContent = saved.student;
+    $('stuInput').style.display='none'; $('startBtn').style.display='none'; $('resetBtn').style.display='inline-block';
+    state.running = true; state.elapsedTimer = setInterval(updateElapsed,1000);
+    renderFaultMarkers(); updateStatus();
+  }
+})();
+</script>
 </body>
 </html>

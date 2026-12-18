@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教师后台 · 接触网虚拟仿真</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%232563eb'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.auth-wrap{display:grid;place-items:center;min-height:calc(100vh - 60px);padding:40px 20px}
+.auth-card{background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);padding:36px;max-width:380px;width:100%;box-shadow:var(--shadow-md)}
+.auth-card h2{margin:0 0 4px;font-size:22px}
+.auth-card .sub{font-size:12px;color:var(--text-dim);margin-bottom:24px}
+.auth-form{display:flex;flex-direction:column;gap:10px}
+.auth-form input{border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:10px 14px;font-size:14px;background:var(--bg);color:var(--text)}
+.auth-form input:focus{outline:none;border-color:var(--blue);background:var(--panel)}
+.auth-form button{background:var(--blue);color:#fff;border:none;border-radius:var(--radius-sm);padding:10px;font-size:14px;font-weight:600;cursor:pointer}
+.auth-form button:hover{background:var(--blue-dark)}
+.auth-err{font-size:12px;color:#dc2626;min-height:18px;margin-top:8px}
+
+.t-bar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.t-bar h2{margin:0;font-size:20px}
+.t-bar .spacer{flex:1}
+.t-btn{font-size:13px;padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;border:1px solid var(--blue);color:var(--blue);background:var(--panel);transition:.15s}
+.t-btn:hover{background:var(--blue-soft)}
+.t-btn.primary{background:var(--blue);color:#fff}
+.t-btn.primary:hover{background:var(--blue-dark)}
+
+.t-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.t-stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:center}
+.t-stat .num{font-size:24px;font-weight:700;color:var(--blue)}
+.t-stat .lbl{font-size:10px;color:var(--text-light);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+
+.t-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.t-table th{background:var(--bg-soft);padding:10px 12px;text-align:left;font-size:11px;letter-spacing:.05em;color:var(--text-dim);font-weight:600;border-bottom:1px solid var(--line)}
+.t-table td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--text)}
+.t-table tr:hover td{background:var(--bg-soft)}
+.t-table .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.t-table .badge.done{background:var(--green-soft);color:var(--green)}
+.t-table .badge.skipped{background:#fef3c7;color:#b45309}
+.t-table .badge.pending{background:var(--bg-soft);color:var(--text-light)}
+.t-table .badge.error{background:#fef2f2;color:#dc2626}
+
+.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.filter-bar label{font-size:12px;color:var(--text-dim)}
+.filter-bar select,.filter-bar input{border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:6px 10px;font-size:13px;background:var(--panel);color:var(--text)}
+
+.empty-state{text-align:center;padding:40px;color:var(--text-light);font-size:14px}
+</style>
+</head>
+<body data-page="teacher">
+
+<nav class="navbar" id="siteNav" aria-label="主导航">
+  <a class="nav-brand" href="sim.html" aria-label="返回虚拟仿真">
+    <span class="logo-dot" aria-hidden="true"></span>
+    <span class="brand-name">教师后台 <span class="brand-sub">· 虚拟仿真</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="sim.html" class="nav-link">虚拟仿真</a>
+    <a href="teacher.html" class="nav-link active" aria-current="page">教师后台</a>
+  </div>
+</nav>
+
+<!-- 密码登录 -->
+<div class="auth-wrap" id="authWrap">
+  <div class="auth-card">
+    <h2>教师登录</h2>
+    <p class="sub">请输入教师密码查看学员数据</p>
+    <form class="auth-form" id="authForm">
+      <input type="password" id="pwdInput" placeholder="密码" required>
+      <button type="submit">登录</button>
+      <div class="auth-err" id="authErr"></div>
+    </form>
+  </div>
+</div>
+
+<!-- 数据展示 -->
+<div id="dataArea" style="display:none">
+  <main id="main" class="page-main page-fade">
+    <section class="container">
+      <div class="t-bar">
+        <h2>学员数据总览</h2>
+        <span class="spacer"></span>
+        <button class="t-btn primary" onclick="exportCSV()">导出 CSV</button>
+        <button class="t-btn" onclick="exportJSON()">导出 JSON</button>
+        <button class="t-btn" onclick="logout()">退出</button>
+      </div>
+
+      <!-- 筛选 -->
+      <div class="filter-bar">
+        <label>学员：</label>
+        <input type="text" id="filterStu" placeholder="输入姓名筛选" style="width:140px">
+        <label>故障：</label>
+        <select id="filterFault">
+          <option value="">全部</option>
+        </select>
+        <button class="t-btn" onclick="renderTable()">筛选</button>
+        <button class="t-btn" onclick="clearFilter()">清除</button>
+      </div>
+
+      <!-- 统计 -->
+      <div class="t-stats" id="tStats"></div>
+
+      <!-- 数据表 -->
+      <div style="overflow-x:auto">
+        <table class="t-table" id="tTable">
+          <thead>
+            <tr>
+              <th>学员</th>
+              <th>故障编号</th>
+              <th>故障名称</th>
+              <th>状态</th>
+              <th>已识别</th>
+              <th>已修正</th>
+              <th>提示次数</th>
+              <th>耗时(秒)</th>
+              <th>错误记录</th>
+            </tr>
+          </thead>
+          <tbody id="tBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* 教师密码（修改此处即可） */
+var TEACHER_PWD = 'nty666';
+
+var STORAGE_KEY = 'ocs-sim-v1';
+var allData = [];
+
+/* 登录 */
+$('authForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var pwd = $('pwdInput').value;
+  if(pwd === TEACHER_PWD){
+    $('authWrap').style.display='none';
+    $('dataArea').style.display='block';
+    loadData();
+    renderTable();
+  } else {
+    $('authErr').textContent = '密码错误，请重试';
+    $('pwdInput').value='';
+  }
+});
+
+function logout(){
+  $('authWrap').style.display='grid';
+  $('dataArea').style.display='none';
+  $('pwdInput').value='';
+  $('authErr').textContent='';
+}
+
+function $(id){return document.getElementById(id)}
+
+/* 加载数据 */
+function loadData(){
+  allData = [];
+  // localStorage 只有一个 key（最后一次保存的数据）
+  // 实际教学中应该用服务器存储多份记录，这里用 localStorage 模拟
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      var d = JSON.parse(raw);
+      allData.push(d);
+    }
+  }catch(e){}
+  
+  // 填充故障筛选
+  var sel = $('filterFault');
+  sel.innerHTML = '<option value="">全部</option>';
+  FAULT_NAMES.forEach(function(name){
+    var opt = document.createElement('option');
+    opt.value = name;
+    opt.textContent = name;
+    sel.appendChild(opt);
+  });
+}
+
+var FAULT_NAMES = ['吊弦脱落','定位器偏移','绝缘子破损','接触线磨耗超标','坠砣卡滞','隔离开关接触不良','线索烧伤'];
+
+/* 渲染表格 */
+function renderTable(){
+  var filterStu = $('filterStu').value.trim().toLowerCase();
+  var filterFault = $('filterFault').value;
+  
+  var rows = [];
+  allData.forEach(function(d){
+    if(filterStu && d.student.toLowerCase().indexOf(filterStu)<0) return;
+    (d.faults||[]).forEach(function(f){
+      if(filterFault){
+        var fname = getFaultName(f.id);
+        if(fname !== filterFault) return;
+      }
+      var fdata = {name:getFaultName(f.id),id:f.id};
+      rows.push({
+        student:d.student,
+        faultId:f.id,
+        faultName:getFaultName(f.id),
+        status:f.status,
+        identified:f.identified,
+        corrected:f.corrected,
+        hints:f.hintsUsed,
+        time:f.timeSpent,
+        errors:f.errors
+      });
+    });
+  });
+  
+  // 统计
+  var totalStudents = new Set(allData.map(function(d){return d.student})).size;
+  var totalDone = rows.filter(function(r){return r.status==='done'}).length;
+  var totalSkipped = rows.filter(function(r){return r.status==='skipped'}).length;
+  var totalPending = rows.filter(function(r){return r.status==='pending'}).length;
+  var totalHints = rows.reduce(function(s,r){return s+r.hints},0);
+  
+  $('tStats').innerHTML = [
+    {num:totalStudents,lbl:'学员数'},
+    {num:rows.length,lbl:'故障记录'},
+    {num:totalDone,lbl:'已完成'},
+    {num:totalSkipped,lbl:'已跳过'},
+    {num:totalPending,lbl:'未完成'},
+    {num:totalHints,lbl:'提示总次数'}
+  ].map(function(s){
+    return '<div class="t-stat"><div class="num">'+s.num+'</div><div class="lbl">'+s.lbl+'</div></div>';
+  }).join('');
+  
+  // 表格
+  var tbody = $('tBody');
+  if(rows.length===0){
+    tbody.innerHTML = '<tr><td colspan="9" class="empty-state">暂无数据</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = rows.map(function(r){
+    var badge = r.status==='done'?'<span class="badge done">已完成</span>'
+      :r.status==='skipped'?'<span class="badge skipped">已跳过</span>'
+      :'<span class="badge pending">未完成</span>';
+    var errHtml = r.errors.length ? r.errors.map(function(e){return '<span class="badge error">'+esc(e)+'</span>'}).join(' ') : '<span style="color:var(--text-light)">—</span>';
+    return '<tr>'
+      +'<td>'+esc(r.student)+'</td>'
+      +'<td>'+esc(r.faultId)+'</td>'
+      +'<td>'+esc(r.faultName)+'</td>'
+      +'<td>'+badge+'</td>'
+      +'<td>'+(r.identified?'✓':'—')+'</td>'
+      +'<td>'+(r.corrected?'✓':'—')+'</td>'
+      +'<td>'+r.hints+'</td>'
+      +'<td>'+r.time+'</td>'
+      +'<td>'+errHtml+'</td>'
+      +'</tr>';
+  }).join('');
+}
+
+function getFaultName(id){
+  var map = {F01:'吊弦脱落',F02:'定位器偏移',F03:'绝缘子破损',F04:'接触线磨耗超标',F05:'坠砣卡滞',F06:'隔离开关接触不良',F07:'线索烧伤'};
+  return map[id]||id;
+}
+
+function clearFilter(){
+  $('filterStu').value='';
+  $('filterFault').value='';
+  renderTable();
+}
+
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* 导出 */
+function exportCSV(){
+  var rows = [['学员','故障编号','故障名称','状态','已识别','已修正','提示次数','耗时(秒)','错误记录']];
+  allData.forEach(function(d){
+    (d.faults||[]).forEach(function(f){
+      rows.push([d.student,f.id,getFaultName(f.id),f.status,f.identified?'是':'否',f.corrected?'是':'否',f.hintsUsed,f.timeSpent,(f.errors||[]).join(';')]);
+    });
+  });
+  var csv = rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+  download(csv,'仿真数据.csv','text/csv');
+}
+
+function exportJSON(){
+  var json = JSON.stringify(allData,null,2);
+  download(json,'仿真数据.json','application/json');
+}
+
+function download(content,filename,mime){
+  var blob = new Blob(['\ufeff'+content],{type:mime});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>

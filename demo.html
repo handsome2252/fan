@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shadcn/ui Demo · 接触网课程学习站</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* shadcn/ui 风格组件 */
+:root{
+  --background:0 0% 100%;--foreground:240 10% 3.9%;
+  --card:0 0% 100%;--card-foreground:240 10% 3.9%;
+  --primary:240 5.9% 10%;--primary-foreground:0 0% 98%;
+  --secondary:240 4.8% 95.9%;--secondary-foreground:240 5.9% 10%;
+  --muted:240 4.8% 95.9%;--muted-foreground:240 3.8% 46.1%;
+  --accent:240 4.8% 95.9%;--accent-foreground:240 5.9% 10%;
+  --destructive:0 84.2% 60.2%;--destructive-foreground:0 0% 98%;
+  --border:240 5.9% 90%;--input:240 5.9% 90%;--ring:240 5.9% 10%;
+  --radius:0.5rem;
+}
+.demo-wrap{max-width:900px;margin:0 auto;padding:40px 20px}
+.demo-title{font-size:28px;font-weight:700;margin-bottom:8px}
+.demo-sub{font-size:14px;color:var(--text-dim);margin-bottom:32px}
+
+/* shadcn 按钮 */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:500;padding:8px 16px;
+  border-radius:var(--radius);cursor:pointer;transition:.15s;
+  border:1px solid transparent;white-space:nowrap;
+}
+.btn-primary{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.btn-primary:hover{background:hsl(240 5.9% 10%)}
+.btn-secondary{background:hsl(var(--secondary));color:hsl(var(--secondary-foreground))}
+.btn-secondary:hover{background:hsl(240 4.8% 90%)}
+.btn-outline{background:transparent;border-color:hsl(var(--border));color:hsl(var(--foreground))}
+.btn-outline:hover{background:hsl(var(--accent));color:hsl(var(--accent-foreground))}
+.btn-destructive{background:hsl(var(--destructive));color:hsl(var(--destructive-foreground))}
+.btn-destructive:hover{background:hsl(0 72% 51%)}
+.btn-ghost{background:transparent;color:hsl(var(--foreground))}
+.btn-ghost:hover{background:hsl(var(--accent));color:hsl(var(--accent-foreground))}
+.btn-sm{padding:4px 10px;font-size:12px}
+
+/* shadcn 卡片 */
+.card{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);overflow:hidden}
+.card-header{padding:16px 20px;border-bottom:1px solid hsl(var(--border))}
+.card-title{font-size:16px;font-weight:600}
+.card-description{font-size:13px;color:hsl(var(--muted-foreground));margin-top:4px}
+.card-content{padding:16px 20px}
+.card-footer{padding:12px 20px;border-top:1px solid hsl(var(--border));background:hsl(var(--muted))}
+
+/* shadcn 输入框 */
+.input{width:100%;padding:8px 12px;font-size:14px;border:1px solid hsl(var(--input));border-radius:var(--radius);background:transparent;color:hsl(var(--foreground))}
+.input:focus{outline:none;border-color:hsl(var(--ring));box-shadow:0 0 0 3px hsl(240 5.9% 10% / .1)}
+.input::placeholder{color:hsl(var(--muted-foreground))}
+
+/* shadcn 标签 */
+.label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+
+/* shadcn 徽章 */
+.badge{display:inline-flex;align-items:center;border-radius:9999px;padding:2px 8px;font-size:12px;font-weight:500;border:1px solid transparent}
+.badge-default{background:hsl(var(--secondary));color:hsl(var(--secondary-foreground))}
+.badge-blue{background:hsl(217 91% 60% / .1);color:hsl(217 91% 40%);border-color:hsl(217 91% 60% / .2)}
+.badge-green{background:hsl(142 71% 45% / .1);color:hsl(142 71% 30%);border-color:hsl(142 71% 45% / .2)}
+.badge-amber{background:hsl(38 92% 50% / .1);color:hsl(38 92% 30%);border-color:hsl(38 92% 50% / .2)}
+.badge-red{background:hsl(0 84% 60% / .1);color:hsl(0 84% 40%);border-color:hsl(0 84% 60% / .2)}
+
+/* shadcn 表格 */
+.table-wrap{overflow-x:auto;border:1px solid hsl(var(--border));border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:12px 16px;background:hsl(var(--muted));font-weight:600;border-bottom:1px solid hsl(var(--border))}
+td{padding:12px 16px;border-bottom:1px solid hsl(var(--border))}
+tr:last-child td{border-bottom:none}
+
+/* shadcn 分隔线 */
+.divider{height:1px;background:hsl(var(--border));margin:24px 0}
+
+/* shadcn 进度条 */
+.progress{height:8px;background:hsl(var(--muted));border-radius:4px;overflow:hidden}
+.progress-bar{height:100%;background:hsl(var(--primary));border-radius:4px;transition:width .4s}
+
+/* shadcn 提示框 */
+.alert{padding:12px 16px;border-radius:var(--radius);font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.alert-info{background:hsl(217 91% 60% / .08);border:1px solid hsl(217 91% 60% / .2);color:hsl(217 91% 30%)}
+.alert-warning{background:hsl(38 92% 50% / .08);border:1px solid hsl(38 92% 50% / .2);color:hsl(38 92% 30%)}
+.alert-success{background:hsl(142 71% 45% / .08);border:1px solid hsl(142 71% 45% / .2);color:hsl(142 71% 30%)}
+
+/* shadcn 弹窗 */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:9000}
+.modal-overlay.on{display:flex}
+.modal{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);max-width:440px;width:90%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-title{font-size:18px;font-weight:600;margin-bottom:8px}
+.modal-body{font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* section 标题 */
+.sec-title{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light);font-weight:600;margin:32px 0 12px}
+</style>
+</head>
+<body data-page="demo">
+
+<nav class="navbar" id="siteNav" aria-label="主导航">
+  <a class="nav-brand" href="index.html" aria-label="返回首页">
+    <span class="logo-dot" aria-hidden="true"></span>
+    <span class="brand-name">shadcn/ui Demo <span class="brand-sub">ﾷ 组件预览</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="nav-link">首页</a>
+    <a href="demo.html" class="nav-link active" aria-current="page">Demo</a>
+  </div>
+</nav>
+
+<main id="main" class="page-main page-fade">
+  <div class="demo-wrap">
+    <h1 class="demo-title">shadcn/ui 组件预览</h1>
+    <p class="demo-sub">下面是 shadcn/ui 风格的组件，代码直接拷进项目就能用，不用装依赖。</p>
+
+    <!-- 按钮 -->
+    <div class="sec-title">按钮 Buttons</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-destructive">Destructive</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-primary btn-sm">Small</button>
+    </div>
+
+    <!-- 徽章 -->
+    <div class="sec-title">徽章 Badges</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <span class="badge badge-default">默认</span>
+      <span class="badge badge-blue">蓝</span>
+      <span class="badge badge-green">绿</span>
+      <span class="badge badge-amber">黄</span>
+      <span class="badge badge-red">红</span>
+    </div>
+
+    <!-- 卡片 -->
+    <div class="sec-title">卡片 Cards</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:8px">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">施工图例与测量</div>
+          <div class="card-description">第1章 · 看图找位置</div>
+        </div>
+        <div class="card-content">
+          <p style="font-size:13px;color:var(--text-dim);line-height:1.7;margin:0">
+            接触网施工图就像一张带尺寸的地图，图例告诉你每种符号代表什么。先读图，再放样，最后复核记录。
+          </p>
+        </div>
+        <div class="card-footer" style="display:flex;justify-content:space-between;align-items:center">
+          <span class="badge badge-green">已完成</span>
+          <button class="btn btn-outline btn-sm">查看详情</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">基坑开挖</div>
+          <div class="card-description">第2章 · 挖坑立杆</div>
+        </div>
+        <div class="card-content">
+          <p style="font-size:13px;color:var(--text-dim);line-height:1.7;margin:0">
+            基坑坑口尺寸、边坡确定、地下埋设物处理，控制爆破简介，质量与安全要求。
+          </p>
+        </div>
+        <div class="card-footer" style="display:flex;justify-content:space-between;align-items:center">
+          <span class="badge badge-amber">进行中</span>
+          <button class="btn btn-outline btn-sm">继续学习</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">送电试验</div>
+          <div class="card-description">第9章 · 最后一步</div>
+        </div>
+        <div class="card-content">
+          <p style="font-size:13px;color:var(--text-dim);line-height:1.7;margin:0">
+            冷滑试验、送电前检查、送电程序、送电安全措施、试运行、验收交接。
+          </p>
+        </div>
+        <div class="card-footer" style="display:flex;justify-content:space-between;align-items:center">
+          <span class="badge badge-default">未开始</span>
+          <button class="btn btn-outline btn-sm">开始学习</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 输入框 -->
+    <div class="sec-title">输入框 Inputs</div>
+    <div style="max-width:400px">
+      <label class="label">学号</label>
+      <input class="input" placeholder="输入学号，如 2024001">
+      <div style="height:12px"></div>
+      <label class="label">搜索课程内容</label>
+      <input class="input" placeholder="输入关键词，如 承力索、吊弦、定位器">
+    </div>
+
+    <!-- 表格 -->
+    <div class="sec-title">表格 Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>章节</th><th>小节</th><th>要求</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>第1章</td><td>施工图例与测量</td><td>掌握</td><td><span class="badge badge-green">已完成</span></td></tr>
+          <tr><td>第2章</td><td>基坑开挖</td><td>掌握</td><td><span class="badge badge-amber">进行中</span></td></tr>
+          <tr><td>第3章</td><td>桥隧打孔灌注</td><td>理解</td><td><span class="badge badge-default">未开始</span></td></tr>
+          <tr><td>第7章</td><td>线索架设</td><td>掌握</td><td><span class="badge badge-red">有故障</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 进度条 -->
+    <div class="sec-title">进度条 Progress</div>
+    <div style="max-width:400px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+        <span>全站进度</span><span>3 / 9 章</span>
+      </div>
+      <div class="progress"><div class="progress-bar" style="width:33%"></div></div>
+    </div>
+
+    <!-- 提示框 -->
+    <div class="sec-title">提示框 Alerts</div>
+    <div style="display:flex;flex-direction:column;gap:8px;max-width:500px">
+      <div class="alert alert-info">
+        <span>ℹ</span>
+        <span>AI 助手已就绪，点击右下角悬浮球开始提问。</span>
+      </div>
+      <div class="alert alert-warning">
+        <span>⚠</span>
+        <span>承力索烧伤未处理，禁止送电。</span>
+      </div>
+      <div class="alert alert-success">
+        <span>✓</span>
+        <span>吊弦脱落已修正，接触线高度复核正常。</span>
+      </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="sec-title">弹窗 Modal</div>
+    <button class="btn btn-primary" onclick="document.getElementById('modal').classList.add('on')">打开弹窗</button>
+    <div class="modal-overlay" id="modal" onclick="if(event.target===this)this.classList.remove('on')">
+      <div class="modal">
+        <div class="modal-title">确认操作</div>
+        <div class="modal-body">确定要标记此小节为已完成吗？标记后可在教师后台查看进度。</div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="document.getElementById('modal').classList.remove('on')">取消</button>
+          <button class="btn btn-primary" onclick="document.getElementById('modal').classList.remove('on')">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <p style="font-size:13px;color:var(--text-light);text-align:center">
+      以上组件代码均可直接拷贝到你的 HTML 项目中使用，无需安装任何依赖。
+    </p>
+  </div>
+</main>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/agent.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 .vscode/
 试验/
+__pycache__/
+*.pyc
 
 # 课程站发布排除（不随 GitHub Pages 发布）
 index.backup-*.html
