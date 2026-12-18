@@ -13,8 +13,8 @@
    · chatUrl 留空且不在本机运行时：AI 助手自动降级为「教材原文摘录」模式，不调用 API，
      页面照常可用
    ====================================== */
-var AI_CONFIG = {
-  chatUrl: '',  // ← GitHub Pages 上线后填这里，例如 'https://ocs-ai.xxx.workers.dev/chat'（留空则线上为离线教材摘录模式）
+const AI_CONFIG = {
+  chatUrl: 'https://nty-ai.workers.dev/chat',  // ← GitHub Pages 上线后填这里，例如 'https://ocs-ai.xxx.workers.dev/chat'（留空则线上为离线教材摘录模式）
   model: 'Xing4.1-Preview',  // 模型名，需与代理端（server.py / Worker）配置一致
   // 代理端转发到天翼AI开放平台：https://api-maas.teleai.com.cn/v1
   // 其他可用模型：deepseek-v4.1-flash-1017 / glm-5.4 / kimi-k3.1-pro / minimax-m4 / qwen4-max
