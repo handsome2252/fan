@@ -502,6 +502,36 @@ const AI_CONFIG = {
     meta.configured = !!meta.apiUrl;
     meta.mode = meta.configured ? 'llm' : 'offline';
     setStatus();
+    if (meta.configured) probeApi(meta.apiUrl);
+  }
+
+  /* 启动时轻量探测代理是否可达（GET 返回 404/405 也算通，拿到响应即说明地址可达且跨域允许）。
+     连不上（如 workers.dev 在国内被屏蔽、CORS 未放行）→ 自动降级为教材原文模式，避免提问时只报 Failed to fetch */
+  function probeApi(url) {
+    if (typeof fetch !== 'function') return;
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 5000);
+    fetch(url, { method: 'GET', mode: 'cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .catch(function () {
+        if (meta.apiUrl === url && meta.mode !== 'offline') {
+          meta.configured = false;
+          meta.mode = 'offline';
+          setStatus();
+        }
+      })
+      .then(function () { clearTimeout(timer); });
+  }
+
+  /* 离线模式：返回课程中与问题最相关的教材原文（未改写、未推断） */
+  function offlineText(q) {
+    var rel = retrieve(q);
+    var text = '以下是课程中与你的问题最相关的原文内容（未改写、未推断）：\n\n';
+    rel.forEach(function (s) {
+      text += '【' + s.chName + ' · ' + s.secName + '】\n';
+      text += s.text.slice(0, 800) + '\n\n';
+    });
+    if (!rel.length) text = '课程中没有找到与你的问题直接相关的内容。请换个问法，或试试这些话题：承力索架设、软横跨装配、接触悬挂调整、送电试验。';
+    return text;
   }
 
   /* ---------- 发送 ---------- */
@@ -534,15 +564,7 @@ const AI_CONFIG = {
 
     if (!meta.configured) {
       // 离线模式：给教材原文
-      var idx = buildIndex();
-      var rel = retrieve(q);
-      var text = '以下是课程中与你的问题最相关的原文内容（未改写、未推断）：\n\n';
-      rel.forEach(function (s) {
-        text += '【' + s.chName + ' · ' + s.secName + '】\n';
-        text += s.text.slice(0, 800) + '\n\n';
-      });
-      if (!rel.length) text = '课程中没有找到与你的问题直接相关的内容。请换个问法，或试试这些话题：承力索架设、软横跨装配、接触悬挂调整、送电试验。';
-      ai.bub.innerHTML = fmt(text);
+      ai.bub.innerHTML = fmt(offlineText(q));
       busy = false;
       return;
     }
@@ -579,6 +601,16 @@ const AI_CONFIG = {
       ai.bub.innerHTML = fmt(acc) || '<span style="color:var(--text-dim)">没有拿到回答，换个问法再试。</span>';
       scrollBottom();
     }).catch(function (e) {
+      // 网络层失败（地址被屏蔽、跨域被拦等）：本次及之后降级为教材原文，不再只显示 Failed to fetch
+      var isNet = e && (e.name === 'TypeError' || /Failed to fetch|NetworkError|Load failed/i.test(String(e.message || e)));
+      if (isNet && !acc) {
+        meta.configured = false;
+        meta.mode = 'offline';
+        setStatus();
+        ai.bub.innerHTML = fmt('在线 AI 暂时连不上，已改用教材原文回答：\n\n' + offlineText(q));
+        scrollBottom();
+        return;
+      }
       var msg = (e && e.name === 'AbortError')
         ? '等待回答超时，已中断。请再问一次。'
         : String(e && e.message || e);
